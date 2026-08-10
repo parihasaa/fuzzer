@@ -1,0 +1,20 @@
+{
+  "requests_sent": 100,
+  "bugs_found": 5,
+  "bugs_by_severity": {
+    "high": 5
+  },
+  "graph": {
+    "num_nodes": 19,
+    "num_edges": 81,
+    "edges_by_type": {
+      "static_schema": 45,
+      "llm_inferred": 6,
+      "runtime_confirmed": 18,
+      "path_hierarchy": 4,
+      "semantic": 8
+    },
+    "coverage_pct": 15.789473684210526,
+    "unverified_edges_remaining": 15
+  }
+}

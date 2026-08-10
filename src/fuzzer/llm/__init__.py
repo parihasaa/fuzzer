@@ -1,0 +1,1 @@
+"""LLM integration layer: Ollama client and centralized prompt templates."""

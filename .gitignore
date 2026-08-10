@@ -1,0 +1,11 @@
+venv/
+runn/
+.venv/
+
+
+Neo4j-*.txt
+
+__pycache__/
+*.pyc
+
+.env

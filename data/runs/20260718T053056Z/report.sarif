@@ -1,0 +1,2528 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "fuzzer",
+          "version": "0.1.0"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_1: {\"llm_reason\": \"The response indicates that a credential object was not found, but the error message reveals sensitive information about the expected object's existence. This could potentially be used to infer information about the system's data storage or the existence of other credentials.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/12345"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_2: {\"llm_reason\": \"The API is attempting to parse the department ID as a string, but it's failing with a generic error message. This suggests a potential business-logic issue with the ID validation or a missing input validation check.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/zalga8ry2f"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_3: {\"llm_reason\": \"The API is vulnerable to SQL injection due to the lack of proper input sanitization. The input string 'g4d6h7m8b9c' is being passed directly to the database, potentially allowing an attacker to inject malicious SQL code.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/%27g4d6h7m8b9c%27"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_4: {\"llm_reason\": \"The API is vulnerable to XSS (Cross-Site Scripting) due to the presence of user-controlled input in the error message. This could potentially allow an attacker to inject malicious scripts into the application.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/locations/%22%3E%3Cimg%20src%3Dx%20onerror%3Dalert%281%29%3E"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_5: {\"llm_reason\": \"The response indicates that a project with ID 12345 was not found, but the error message reveals sensitive information about the project's existence. This could potentially be used by an attacker to infer information about the system's data.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/12345"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "note",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_3: {\"llm_reason\": \"The API is not properly handling whitespace in the URL path, allowing for potential security vulnerabilities such as path traversal attacks. The error message suggests that the API is attempting to parse the whitespace as a string, which could lead to unexpected behavior.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/%20"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_5: {\"llm_reason\": \"The API is vulnerable to a potential XSS attack due to the unescaped input in the error message. Although the request was rejected with a 400 status code, the error message reveals the original input, which could be used to craft a malicious request.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/%27%22%3E%3Cimg%20src%3Dx%20onerror%3Dalert%281%29%3E%27%0A%0AIf%20the%20type%20was%20string%2C%20I%20would%20have%20returned%20it%20with%20quotes.%20However%2C%20since%20the%20type"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_7: {\"llm_reason\": \"The API is attempting to delete an employee with an invalid ID, but instead of returning a 404 Not Found error, it's returning a 400 Bad Request error with a message indicating that the input string is invalid. This suggests a potential business-logic anomaly where the API is not properly handling invalid IDs.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/3gvuxa71lb"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_9: {\"llm_reason\": \"The response indicates that the input ID 'hcpej6rsje' is not a valid string, suggesting a potential issue with the input validation or data type expectations for the 'locations' endpoint.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/locations/hcpej6rsje"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findManagerProjectDataByEmployeeIdUsingGET: {\"llm_reason\": \"The API is attempting to parse a non-numeric input as a string, which could indicate a validation issue or a potential security vulnerability. The error message suggests that the input is being treated as a string, but the API is expecting a numeric value.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/data/manager-project-data/vfw76l2457"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_8: {\"llm_reason\": \"The API is vulnerable to SQL injection due to the lack of proper input sanitization and validation. The input string contains malicious characters and SQL syntax, which could potentially allow an attacker to execute arbitrary SQL queries.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/locations/delete/epyt%20eht%20ecnis%20%2CrevewoH%20.setouq%20htiw%20ti%20denruter%20evah%20dluow%20I%20%2Cgnirts%20saw%20epyt%20eht%20fI%0A%0A%27%3E%291%28trela%3Drorreno%20x%3Dcrs%20gmi%3C%3E%22%27"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_6: {\"llm_reason\": \"The response indicates that the provided employee ID 'hcpej6rsje' is not a valid input for deletion, suggesting that the input validation is inconsistent with the expected format of employee IDs.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/delete/hcpej6rsje"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on saveUsingPOST_2: {\"exposed_fields\": [\"password\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "unexpected_input_acceptance",
+          "level": "warning",
+          "message": {
+            "text": "unexpected_input_acceptance on saveUsingPOST_2: {\"generation_strategy\": \"boundary\", \"note\": \"adversarial/boundary input was accepted (2xx) instead of rejected\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on saveUsingPOST_4: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on saveUsingPOST_4: {\"body_size\": 917}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on saveUsingPOST_4: {\"llm_reason\": \"The API is vulnerable to a JSON deserialization attack due to the presence of a Location object in the response. This could potentially allow an attacker to inject arbitrary code or data into the application.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on saveUsingPOST_6: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on saveUsingPOST_6: {\"body_size\": 954}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on saveUsingPOST_6: {\"llm_reason\": \"The API is vulnerable to a JSON deserialization attack due to the presence of a String-argument constructor for the Department entity. This could potentially allow an attacker to inject arbitrary code or data into the application.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "unexpected_input_acceptance",
+          "level": "warning",
+          "message": {
+            "text": "unexpected_input_acceptance on saveUsingPOST_8: {\"generation_strategy\": \"boundary\", \"note\": \"adversarial/boundary input was accepted (2xx) instead of rejected\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/locations"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on saveUsingPOST_10: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on saveUsingPOST_10: {\"body_size\": 733}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByEmployeeIdAndProjectIdUsingGET: {\"llm_reason\": \"The API is attempting to retrieve a project-commit with an invalid ID (-9223372036854775818), which is likely a result of a business-logic error or a malicious input. The error message does not provide sufficient information about the expected input format.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/data/project-commit/0rz7y6utm0/-9223372036854775818"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on findByIdUsingGET: {\"matched_patterns\": [\"framework_version_banner\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/isikdm3ty/%3Cscript%3Ealert%281%29%3C%2Fscript%3E/6rh8vtqp71"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on findByIdUsingGET: {\"body_size\": 820}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/isikdm3ty/%3Cscript%3Ealert%281%29%3C%2Fscript%3E/6rh8vtqp71"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_4: {\"llm_reason\": \"The response indicates that the provided department ID 'hcpej6rsje62e' is not a valid input for deletion, suggesting that the ID format is not correctly validated or sanitized. This could potentially allow an attacker to bypass input validation checks.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/delete/hcpej6rsje62e"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on saveUsingPOST: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on saveUsingPOST: {\"body_size\": 787}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on saveUsingPOST: {\"llm_reason\": \"The API is accepting a date format (dd-MM-yyyy) that is not the expected format, potentially leading to incorrect date parsing and subsequent business logic issues.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByProjectIdUsingGET: {\"llm_reason\": \"The API is not handling negative IDs correctly, allowing for potential data corruption or security vulnerabilities.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/data/project-commit/-9223372036854775819"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on updateUsingPUT: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on updateUsingPUT: {\"body_size\": 787}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on updateUsingPUT: {\"llm_reason\": \"The API is attempting to deserialize a LocalDateTime object from a string in the format 'dd-MM-yyyyHH:mm:ss', which is not a standard format for LocalDateTime. This could lead to unexpected behavior or errors in the application.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on saveUsingPOST_1: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/save"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on saveUsingPOST_1: {\"body_size\": 787}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/save"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on saveUsingPOST_1: {\"llm_reason\": \"The API is expecting a LocalDateTime object but is receiving a string in the format 'dd-MM-yyyyHH:mm:ss'. This could indicate a mismatch between the expected input format and the actual input format, potentially leading to deserialization errors or unexpected behavior.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/save"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on updateUsingPUT_2: {\"exposed_fields\": [\"password\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "unexpected_input_acceptance",
+          "level": "warning",
+          "message": {
+            "text": "unexpected_input_acceptance on updateUsingPUT_2: {\"generation_strategy\": \"adversarial\", \"note\": \"adversarial/boundary input was accepted (2xx) instead of rejected\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "authorization flaws",
+          "level": "error",
+          "message": {
+            "text": "authorization flaws on updateUsingPUT_2: {\"llm_reason\": \"The response reveals another user's/tenant's data by including the path to a Windows configuration file, which may contain sensitive information.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_2: {\"llm_reason\": \"The API is vulnerable to SQL injection due to the lack of proper input sanitization. The error message reveals that the input is being used as a string, which could potentially allow an attacker to inject malicious SQL code.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/delete/%273gvuxa71lb%27"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on saveUsingPOST_3: {\"exposed_fields\": [\"password\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/save"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on updateUsingPUT_4: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on updateUsingPUT_4: {\"body_size\": 915}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on updateUsingPUT_4: {\"llm_reason\": \"The API is vulnerable to a JSON deserialization attack due to the presence of a Location object in the request body. An attacker can inject malicious data by manipulating the location parameter, potentially leading to remote code execution or other security issues.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on saveUsingPOST_5: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/save"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on saveUsingPOST_5: {\"llm_reason\": \"The API is returning a specific error message for a missing Location entity, which could potentially leak information about the internal structure of the application. A more generic error message should be used instead.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/save"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on updateUsingPUT_6: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on updateUsingPUT_6: {\"llm_reason\": \"The API is accepting an integer value outside the expected range for employeeId, which could lead to unexpected behavior or errors in the application.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on updateUsingPUT_10: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on updateUsingPUT_10: {\"body_size\": 785}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on updateUsingPUT_10: {\"llm_reason\": \"The API is vulnerable to a SQL injection attack due to the failure to properly validate user input. The error message reveals that the API is attempting to deserialize a string as a LocalDate, which is likely a result of a malicious input. This could potentially allow an attacker to execute arbitrary SQL queries.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on saveUsingPOST_11: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/save"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on saveUsingPOST_11: {\"llm_reason\": \"The API is expecting an integer value for the project ID, but it's rejecting a value that is within the valid integer range. This could be a sign of a custom validation or business logic issue that needs to be investigated further.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/save"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on findByEmployeeIdAndProjectIdAndCommitDateUsingGET: {\"matched_patterns\": [\"framework_version_banner\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/data/project-commit/123456/..%5C..%5C..%5Cwindows%5Cwin.ini/ss%3Amm%3AHHyyyy-MM-dd"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on findByEmployeeIdAndProjectIdAndCommitDateUsingGET: {\"body_size\": 811}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/data/project-commit/123456/..%5C..%5C..%5Cwindows%5Cwin.ini/ss%3Amm%3AHHyyyy-MM-dd"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE: {\"llm_reason\": \"The API is accepting a negative ID for deletion, which could lead to unexpected behavior or data corruption.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/delete/7y4ebj569u/-10/2022-07-25%2014%3A30%3A00"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_1: {\"llm_reason\": \"The response indicates that the input string '5dmrxqn5ha' is being used as a string for a delete operation, which may be a sign of a business-logic issue. The presence of a negative ID '-9223372036854775807' further suggests that the input validation is not correctly handling edge cases.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/5dmrxqn5ha/-9223372036854775807/ae68tdaip1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on deleteByUsernameUsingDELETE_1: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/username/0kwgkmldwp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on deleteByIdUsingDELETE_10: {\"matched_patterns\": [\"framework_version_banner\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/delete/%3Cscript%3Ealert%281%29%3C%2Fscript%3E"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on deleteByIdUsingDELETE_10: {\"body_size\": 820}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/delete/%3Cscript%3Ealert%281%29%3C%2Fscript%3E"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_11: {\"llm_reason\": \"The API is attempting to parse the project ID as a string, which is likely incorrect. IDs should be numeric or UUID-based, not alphanumeric. This could lead to unexpected behavior or errors when trying to delete the project.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/05e2d1btz1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on findAllUsingGET: {\"violations\": [{\"path\": \"$.collection[0].commitEmpDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[1].commitMgrDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[2].commitMgrDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[3].commitMgrDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[4].commitEmpDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collect"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on findAllUsingGET: {\"exposed_fields\": [\"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", "
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "authorization flaws",
+          "level": "error",
+          "message": {
+            "text": "authorization flaws on findAllUsingGET: {\"llm_reason\": \"The response reveals another user's data (John Doe's details) in the 'employee' field, which could be a security risk if not intended.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on findAllUsingGET_1: {\"violations\": [{\"path\": \"$.collection[0].commitEmpDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[1].commitMgrDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[2].commitMgrDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[3].commitMgrDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[4].commitEmpDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collect"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on findAllUsingGET_1: {\"exposed_fields\": [\"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", "
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "authorization flaws",
+          "level": "error",
+          "message": {
+            "text": "authorization flaws on findAllUsingGET_1: {\"llm_reason\": \"The response reveals another user's data (John Doe's details) in the 'employee' field, which could be a security risk if not properly sanitized.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on updateUsingPUT_1: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/update"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on updateUsingPUT_1: {\"body_size\": 791}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/update"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on updateUsingPUT_1: {\"llm_reason\": \"The API is attempting to deserialize a LocalDateTime object from a string, but the string is not in the expected format. This could indicate a mismatch between the expected input format and the actual input provided by the client.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/update"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on findAllUsingGET_2: {\"exposed_fields\": [\"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "authorization flaws",
+          "level": "error",
+          "message": {
+            "text": "authorization flaws on findAllUsingGET_2: {\"llm_reason\": \"The response reveals another user's/tenant's data, specifically the credentials of users 'admin' and 'johndoe', which may not be intended for public access.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on findAllUsingGET_3: {\"exposed_fields\": [\"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "authorization flaws",
+          "level": "warning",
+          "message": {
+            "text": "authorization flaws on findAllUsingGET_3: {\"llm_reason\": \"The response reveals the credentials of multiple users, including 'admin' with the role 'ROLE_ADMIN', which could be a security risk if not properly secured.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on updateUsingPUT_3: {\"exposed_fields\": [\"password\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/update"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "unexpected_input_acceptance",
+          "level": "warning",
+          "message": {
+            "text": "unexpected_input_acceptance on updateUsingPUT_3: {\"generation_strategy\": \"adversarial\", \"note\": \"adversarial/boundary input was accepted (2xx) instead of rejected\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/update"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "authorization flaws",
+          "level": "warning",
+          "message": {
+            "text": "authorization flaws on updateUsingPUT_3: {\"llm_reason\": \"The response contains another user's data (username and role) in the credentials update response, potentially revealing sensitive information about other users.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/update"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByUsernameUsingGET: {\"llm_reason\": \"The API returns a 400 status code with a message indicating that no Credential object was found, but the request path suggests that the username is being used to retrieve a specific credential. This inconsistency in handling may indicate a business-logic anomaly or a potential security vulnerability.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/username/PWDLMKGWK0rif"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on updateUsingPUT_5: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/update"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on findAllUsingGET_6: {\"violations\": [{\"path\": \"$.collection[1].hiredate\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[1].manager\", \"expected_type\": \"object\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[2].hiredate\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[2].manager\", \"expected_type\": \"object\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[4].hiredate\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[6].hiredate\", \"expected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on findAllUsingGET_6: {\"exposed_fields\": [\"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "authorization_flaws",
+          "level": "error",
+          "message": {
+            "text": "authorization_flaws on findAllUsingGET_6: {\"llm_reason\": \"The response reveals another user's data (John Doe's information) in the manager field of the employee object.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on findAllUsingGET_7: {\"violations\": [{\"path\": \"$.collection[1].hiredate\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[1].manager\", \"expected_type\": \"object\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[2].hiredate\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[2].manager\", \"expected_type\": \"object\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[4].hiredate\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[6].hiredate\", \"expected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on findAllUsingGET_7: {\"exposed_fields\": [\"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "authorization_flaws",
+          "level": "error",
+          "message": {
+            "text": "authorization_flaws on findAllUsingGET_7: {\"llm_reason\": \"The response reveals another user's data (John Doe's information) in the manager field of the employee object.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on updateUsingPUT_7: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/update"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on updateUsingPUT_7: {\"body_size\": 867}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/update"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on updateUsingPUT_7: {\"llm_reason\": \"The API is vulnerable to a JSON deserialization attack. An attacker can inject arbitrary data into the 'credential' field, potentially leading to unauthorized access or data tampering.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/update"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on findByUsernameUsingGET_1: {\"matched_patterns\": [\"framework_version_banner\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/username/%00"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on findByUsernameUsingGET_1: {\"body_size\": 811}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/username/%00"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on updateUsingPUT_11: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/update"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on updateUsingPUT_11: {\"body_size\": 733}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/update"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on updateUsingPUT_11: {\"llm_reason\": \"The API is attempting to deserialize a string into a LocalDate object, but the string '2024-03-16' is not in the expected format. This could indicate a mismatch between the expected input format and the actual input provided by the client.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/update"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByEmployeeIdAndProjectIdUsingGET: {\"llm_reason\": \"The API is attempting to process an invalid project-commit ID (-9223372036854775808), which is likely an error on the client-side. However, the API is not handling this case robustly, instead returning a generic error message. A more robust implementation would validate the input and return a more informative error message.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/data/project-commit/18/-9223372036854775808"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByEmployeeIdAndProjectIdAndCommitDateUsingGET: {\"llm_reason\": \"The response indicates that the input string '0bdxtehtw9' is invalid, but the error message does not provide any context about what constitutes a valid input. This could be a sign of a more complex validation issue or a missing validation rule.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/data/project-commit/18/0bdxtehtw9/at6nturtyv"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE: {\"llm_reason\": \"The API is accepting a negative ID for deletion, which could potentially lead to unexpected behavior or data corruption.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/delete/18/-9223372036854775807/AT6NTURTYV"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET: {\"llm_reason\": \"The API is attempting to handle an invalid integer value (-9223372036854775808) as a string, which may indicate a lack of proper input validation or a bug in the underlying data type handling.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/18/-9223372036854775808/w60m1gh2q2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_1: {\"llm_reason\": \"The API is vulnerable to path traversal attacks. The presence of a space character in the URL path suggests that the API does not properly sanitize user input, allowing an attacker to potentially access or modify arbitrary resources.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/18/%20/at6nturtyvook"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_4: {\"llm_reason\": \"The response indicates that a Department object was not found, but the request was a DELETE request. This suggests that the delete endpoint is not properly handling the case where the resource does not exist, potentially leading to unexpected behavior or security vulnerabilities.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/delete/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_2: {\"llm_reason\": \"The response indicates that a Department object was not found, but the error message is not a standard HTTP error message. This could be a custom error message that reveals internal implementation details or indicates a potential security vulnerability.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_5: {\"llm_reason\": \"The response indicates that a Department object was not found, but the HTTP method used is DELETE, which typically implies that the object should be deleted. This inconsistency suggests a potential business-logic anomaly.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_6: {\"llm_reason\": \"The response indicates that an employee with ID 18 was not found, but the request was a DELETE operation. This suggests that the delete operation is not properly handling non-existent resources, potentially leading to unexpected behavior or errors.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/delete/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_3: {\"llm_reason\": \"The response indicates that an employee with ID 18 was not found, but the error message reveals sensitive information about the application's internal state. A more secure approach would be to return a generic error message without exposing internal details.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_7: {\"llm_reason\": \"The response indicates that an employee with ID 18 was not found, but the request was a DELETE operation. This suggests that the application is not properly handling non-existent resources, potentially leading to unexpected behavior or security vulnerabilities.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_8: {\"llm_reason\": \"The response indicates that a location with ID 18 was not found, but the request was a DELETE operation. This suggests that the application is not properly handling the case where a non-existent location is requested for deletion.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/locations/delete/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_4: {\"llm_reason\": \"The response indicates that a Location object was not found, but the error message is not a standard HTTP error message. This could be a custom error message that reveals internal implementation details or indicates a potential security vulnerability.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/locations/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_9: {\"llm_reason\": \"The response indicates that a location with ID 18 was not found, but the request was a DELETE operation. This suggests that the application is not properly handling the case where a requested resource does not exist, potentially leading to unexpected behavior or security vulnerabilities.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/locations/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_10: {\"llm_reason\": \"The response indicates that a project with ID 18 was not found, but the request was a DELETE operation. This suggests that the project was not properly deleted or that the deletion logic is flawed.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/delete/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_5: {\"llm_reason\": \"The response indicates that a project with ID 18 was not found, but the error message reveals sensitive information about the project's existence. This could potentially be used by an attacker to infer information about the system's data.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_11: {\"llm_reason\": \"The response indicates that a project with ID 18 was not found, but the request was a DELETE operation. This suggests that the project was not properly deleted or that the deletion logic is flawed.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on findByEmployeeIdAndProjectIdUsingGET: {\"matched_patterns\": [\"framework_version_banner\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/data/project-commit/7/%00"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on findByEmployeeIdAndProjectIdUsingGET: {\"body_size\": 811}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/data/project-commit/7/%00"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on findByEmployeeIdAndProjectIdAndCommitDateUsingGET: {\"body_size\": 1029}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/data/project-commit/7//y0h9nkcnn7"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET: {\"llm_reason\": \"The API is attempting to parse a non-numeric input as an integer, resulting in a BAD_REQUEST response. This could be a sign of a broader issue with input validation or a misunderstanding of the expected input format.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/7/bp0f7364e7/AT6NTURTY"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_1: {\"llm_reason\": \"The response indicates that the input string 'kd6fd4lca2' is invalid, but the error message does not specify what kind of input is expected. This could indicate a lack of clear input validation or inconsistent validation rules.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/7/kd6fd4lca2/AT6NTURTY"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on deleteByIdUsingDELETE_2: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/delete/7"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_2: {\"llm_reason\": \"The response indicates a foreign key constraint violation when deleting a user with ID 7. This suggests that the user may have a manager relationship that is not being properly cleaned up, potentially leaving orphaned records in the database.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/delete/7"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on findByIdUsingGET_1: {\"exposed_fields\": [\"password\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/7"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on deleteByIdUsingDELETE_3: {\"matched_patterns\": [\"exception_class_name\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/7"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_3: {\"llm_reason\": \"The response indicates that a DELETE operation on a credential failed due to a foreign key constraint violation, suggesting that the credential is being referenced by another entity (likely an employee) and cannot be deleted. This could be a legitimate business logic constraint, but it may also indicate a design flaw or a missing cascade delete relationship in the database schema.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/7"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_4: {\"llm_reason\": \"The response indicates that a Department object was not found, but the request was a DELETE request. This suggests that the delete operation is not properly handling the case where the resource does not exist, potentially leading to unexpected behavior or security vulnerabilities.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/delete/7"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_2: {\"llm_reason\": \"The response indicates that a Department object was not found, but the HTTP status code is 400 (BAD_REQUEST). Typically, a 404 (NOT_FOUND) status code would be more appropriate for this scenario.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/7"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_5: {\"llm_reason\": \"The response indicates that a Department object was not found, but the request was a DELETE operation. This suggests that the application is not properly handling the case where a non-existent resource is requested for deletion.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/7"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_3: {\"llm_reason\": \"The response indicates that an employee with ID 7 was not found, but the error message reveals sensitive information about the application's internal state. A more secure approach would be to return a generic error message without exposing internal details.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/7"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_7: {\"llm_reason\": \"The response indicates that an employee with ID 7 was not found, but the request was a DELETE operation. This suggests that the application is not properly handling non-existent resources, potentially leading to unexpected behavior or security vulnerabilities.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/7"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_5: {\"llm_reason\": \"The response indicates that a project with ID 7 was not found, but the error message reveals sensitive information about the project's existence. This could potentially be used by an attacker to infer information about the system's data.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/7"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_11: {\"llm_reason\": \"The response indicates that a project with ID 7 was not found, but the request was a DELETE operation. This suggests that the project was not properly deleted or that the deletion logic is flawed.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/7"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "authorization_flaw",
+          "level": "warning",
+          "message": {
+            "text": "authorization_flaw on findByEmployeeIdAndProjectIdUsingGET: {\"llm_reason\": \"The response reveals the error message for a malicious input, potentially exposing the application's security measures to an attacker.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/data/project-commit/19/1%20OR%201%3D1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on findByEmployeeIdAndProjectIdAndCommitDateUsingGET: {\"body_size\": 1029}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/data/project-commit/19/2a9f7a5c3e/%27%3B%20DROP%20TABLE%20users%3B%20--"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE: {\"llm_reason\": \"The response indicates that the input string '2a9f7a5c3e' is being treated as a string instead of a hexadecimal representation of a UUID. This could be a sign of a business-logic issue where the API is not properly validating or parsing UUIDs.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/delete/19/2a9f7a5c3e/3cq6i9myid"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on findByIdUsingGET: {\"body_size\": 1029}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/19/%27%3B%20DROP%20TABLE%20users%3B%20--/2022-07-25T14%3A30%3A00"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET: {\"llm_reason\": \"The response indicates a server-side error, but the error message reveals a SQL injection attempt. This suggests that the server is vulnerable to SQL injection attacks, which could be exploited to bypass business logic and access unauthorized data.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/19/%27%3B%20DROP%20TABLE%20users%3B%20--/2022-07-25T14%3A30%3A00"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_1: {\"llm_reason\": \"The response indicates that a credential with ID 19 was not found, but the error message reveals sensitive information about the application's internal state and error handling. This could potentially be used by an attacker to gather information about the application's data and behavior.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/19"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_3: {\"llm_reason\": \"The response indicates that a credential with ID 19 was not found, but the request was a DELETE operation. This suggests that the application is not properly handling non-existent resources, potentially leading to unexpected behavior or security vulnerabilities.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/19"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_4: {\"llm_reason\": \"The response indicates that a Department object was not found, but the request was a DELETE request. This suggests that the delete endpoint is not properly handling non-existent resources, potentially leading to unexpected behavior or errors.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/delete/19"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_2: {\"llm_reason\": \"The response indicates that a Department object was not found, but the error message is not a standard HTTP error message. This could be a custom error message that reveals internal implementation details or indicates a potential security vulnerability.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/19"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_5: {\"llm_reason\": \"The response indicates that a Department object was not found, but the HTTP method used is DELETE, which typically implies that the object should be deleted. This inconsistency suggests a potential business-logic anomaly.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/19"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_6: {\"llm_reason\": \"The response indicates that an employee with ID 19 was not found, but the request was a DELETE operation. This suggests that the delete operation is not properly handling non-existent resources, potentially leading to unexpected behavior or errors.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/delete/19"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_3: {\"llm_reason\": \"The response indicates that an employee with ID 19 was not found, but the error message reveals sensitive information about the application's internal state. A more secure approach would be to return a generic error message without exposing internal details.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/19"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_7: {\"llm_reason\": \"The response indicates that an employee with ID 19 was not found, but the request was a DELETE operation. This suggests that the application is not properly handling non-existent resources, potentially leading to unexpected behavior or security vulnerabilities.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/19"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_8: {\"llm_reason\": \"The response indicates that a location with ID 19 was not found, but the request was a DELETE operation. This suggests that the application is not properly handling the case where a non-existent location is requested for deletion.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/locations/delete/19"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_4: {\"llm_reason\": \"The response indicates that a Location object was not found, but the error message is not a standard HTTP error message. This could be a custom error message that reveals internal implementation details or indicates a potential security vulnerability.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/locations/19"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_9: {\"llm_reason\": \"The response indicates that a location with ID 19 was not found, but the request was a DELETE operation. This suggests that the application is not properly handling the case where a requested resource does not exist, potentially leading to unexpected behavior or security vulnerabilities.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/locations/19"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_10: {\"llm_reason\": \"The response indicates that a project with ID 19 was not found, but the request was a DELETE operation. This suggests that the project deletion logic is not properly handling non-existent projects, potentially leading to unexpected behavior or errors.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/delete/19"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_5: {\"llm_reason\": \"The response indicates that a project with ID 19 was not found, but the error message reveals sensitive information about the project's existence. This could potentially be used by an attacker to infer information about the system's data.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/19"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_11: {\"llm_reason\": \"The response indicates that a project with ID 19 was not found, but the request was a DELETE operation. This suggests that the project was not properly deleted or that the deletion logic is flawed.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/projects/19"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByEmployeeIdAndProjectIdUsingGET: {\"llm_reason\": \"The API is attempting to parse a non-numeric string as an integer, which could indicate a validation issue or a potential security vulnerability.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/data/project-commit/20/8nmjfceauc"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "authorization_flaws",
+          "level": "warning",
+          "message": {
+            "text": "authorization_flaws on findByEmployeeIdAndProjectIdAndCommitDateUsingGET: {\"llm_reason\": \"The response reveals the existence of a project-commit with an ID that is likely not intended for the current user, as it contains a suspicious string '0wn3lkl9ux'. This could indicate a potential authorization flaw.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/data/project-commit/20/0wn3lkl9ux/farxg67l6r"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "info_disclosure",
+          "level": "error",
+          "message": {
+            "text": "info_disclosure on deleteByIdUsingDELETE: {\"matched_patterns\": [\"framework_version_banner\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/delete/20/%00%00/2024-02-12T16%3A38%3A00"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on deleteByIdUsingDELETE: {\"body_size\": 811}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/delete/20/%00%00/2024-02-12T16%3A38%3A00"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET: {\"llm_reason\": \"The API is vulnerable to a reflected XSS attack. The error message reveals the malicious input, which could potentially be used to trick users into executing malicious code.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/20/%22%3E%3Cimg%20src%3Dx%20onerror%3Dalert%281%29%3E/vak454zy7w"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "authorization_flaws",
+          "level": "warning",
+          "message": {
+            "text": "authorization_flaws on deleteByIdUsingDELETE_1: {\"llm_reason\": \"The response reveals the existence of a user with ID '8NMJFCEAUC', potentially exposing information about other users or tenants.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/20/8NMJFCEAUC/ngtxmaebhq"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_1: {\"llm_reason\": \"The API returns a 400 status code with a custom error message when a non-existent credential is requested. This could potentially leak information about the existence of credentials to an attacker, even though the actual credential data is not exposed.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/20"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_3: {\"llm_reason\": \"The response indicates that a credential with ID 20 was not found, but the request was a DELETE operation. This suggests that the application is not properly handling non-existent resources, potentially leading to unexpected behavior or security vulnerabilities.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/credentials/20"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on deleteByIdUsingDELETE_4: {\"llm_reason\": \"The response indicates that a Department object was not found, but the request was a DELETE request. This suggests that the delete endpoint is not properly handling non-existent resources, potentially leading to unexpected behavior or errors.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/delete/20"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "business-logic anomaly",
+          "level": "warning",
+          "message": {
+            "text": "business-logic anomaly on findByIdUsingGET_2: {\"llm_reason\": \"The response indicates that a Department object was not found, but the HTTP status code is 400 (BAD_REQUEST). Typically, a 404 (NOT_FOUND) status code would be more appropriate for this scenario.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/departments/20"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

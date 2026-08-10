@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fuzzer"
+version = "0.1.0"
+description = "Multi-agent REST API dependency-discovery and fuzzing framework"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]

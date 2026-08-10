@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "fuzzer",
+          "version": "0.1.0"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on findAllUsingGET: {\"violations\": [{\"path\": \"$.collection[0].commitEmpDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[2].commitMgrDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[3].commitMgrDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[4].commitMgrDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[5].commitMgrDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collect"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on findAllUsingGET_1: {\"violations\": [{\"path\": \"$.collection[0].commitEmpDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[2].commitMgrDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[3].commitMgrDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[4].commitMgrDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[5].commitMgrDesc\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collect"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/assignments/"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on findAllUsingGET_6: {\"violations\": [{\"path\": \"$.collection[3].hiredate\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[3].manager\", \"expected_type\": \"object\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[4].hiredate\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[4].manager\", \"expected_type\": \"object\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[6].hiredate\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[8].hiredate\", \"expected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on findAllUsingGET_7: {\"violations\": [{\"path\": \"$.collection[3].hiredate\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[3].manager\", \"expected_type\": \"object\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[4].hiredate\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[4].manager\", \"expected_type\": \"object\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[6].hiredate\", \"expected_type\": \"string\", \"actual_type\": \"null\"}, {\"path\": \"$.collection[8].hiredate\", \"expected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8080/app/api/employees/"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
