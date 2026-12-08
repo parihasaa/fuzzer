@@ -29,6 +29,13 @@ load_dotenv()
 
 _ENV_REF_PATTERN = re.compile(r"^\$\{([A-Za-z_][A-Za-z0-9_]*)\}$")
 
+# Marker for a ${VAR} reference whose variable is not set. Such keys are
+# dropped from the resolved config instead of becoming "", so the agents'
+# `.get(key, default)` fallbacks actually apply. Previously an unset
+# EMBEDDING_MODEL became "" and crashed SentenceTransformer(""), and an
+# unset GROQ_MODEL_* silently replaced the intended default with "".
+_UNSET = object()
+
 
 class RuntimeConfig(BaseModel):
     """Top-level runtime knobs (Section 3.3 `runtime:` block)."""
@@ -70,27 +77,41 @@ def resolve_env_refs(data: Any) -> Any:
 
     Returns:
         The same structure with every ${VAR} reference replaced by its
-        resolved environment value. References to undefined environment
-        variables are left as an empty string and a warning is logged.
+        resolved environment value. References to undefined (or empty)
+        environment variables are omitted from the result and a warning is
+        logged, so consumers fall back to their own `.get(key, default)`.
 
     Raises:
-        None. Missing environment variables are treated as empty strings
-        rather than raising, so that partially-configured environments can
-        still be inspected (validation failures surface at the Settings
+        None. Missing environment variables are omitted rather than
+        raising, so that partially-configured environments can still be
+        inspected (validation failures surface at the Settings
         construction step instead).
     """
+    resolved = _resolve(data)
+    if resolved is _UNSET:
+        return ""  # a bare, unresolvable "${VAR}" string: keep the legacy result
+    return resolved
+
+
+def _resolve(data: Any) -> Any:
+    """Internal worker for resolve_env_refs() that may return _UNSET."""
     if isinstance(data, dict):
-        return {key: resolve_env_refs(value) for key, value in data.items()}
+        out = {}
+        for key, value in data.items():
+            resolved = _resolve(value)
+            if resolved is not _UNSET:
+                out[key] = resolved
+        return out
     if isinstance(data, list):
-        return [resolve_env_refs(item) for item in data]
+        return [item for item in (_resolve(i) for i in data) if item is not _UNSET]
     if isinstance(data, str):
         match = _ENV_REF_PATTERN.match(data)
         if match:
             var_name = match.group(1)
             value = os.environ.get(var_name)
-            if value is None:
+            if value is None or value == "":
                 logger.warning("env_ref_unresolved", var_name=var_name)
-                return ""
+                return _UNSET
             return value
         return data
     return data

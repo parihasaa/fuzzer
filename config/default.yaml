@@ -6,8 +6,100 @@ runtime:
 
 dependency_discovery:
   static_only: false
-  max_probing_requests: 150
+  # Phase B alone needs >= one request per operation, plus control probes
+  # (one per consumer parameter the first time it is confirmed) and Phase C
+  # candidates (two requests each). 150 was too tight for ~100 operations.
+  max_probing_requests: 400
+  # Max times one operation may be re-probed with new real values.
+  max_attempts_per_op: 4
+  # After a real value is accepted, send one same-shaped fake value to prove
+  # the parameter is actually validated before calling the edge confirmed.
+  control_probe_on_confirm: true
+  # Phase C skips id candidates whose resource type cannot match the target
+  # parameter (an album id fed to a show id): certain 404s that only burn
+  # budget. Set false to hunt for wrong-resource-type acceptance.
+  phase_c_type_filter: true
+  # Operations never to probe, e.g. [PUT, POST, DELETE] for a read-only run,
+  # or ["/me/player"] to skip playback control. Pruned before probing, so
+  # coverage percentages only count operations that can be exercised.
+  exclude_methods: []
+  exclude_path_substrings: []
+  # Allowlist of "METHOD /path" strings (placeholder names ignored). When
+  # non-empty, ONLY these operations are probed -- for targets that support
+  # just a subset of their published spec.
+  include_operations: []
+  # Stop with a clear error if this many requests were sent and none
+  # returned 2xx (credentials, account or access-rule problem). 0 disables.
+  zero_success_abort_after: 20
+  # BOLA/IDOR probing: after Phase B/C, replay requests that used a real id
+  # from the PRIMARY identity's own traffic, but authenticated as a SECOND
+  # identity (see AUTH2_* in .env.example). A 2xx there is a Broken Object
+  # Level Authorization finding. 0 disables; skipped entirely (no error) if
+  # AUTH2_MODE isn't set in .env.
+  max_bola_requests: 50
+  # SQLi verification (Phase D): differential boolean probe on every
+  # candidate string path/query parameter that already has a known-real
+  # value (runs regardless of probe_mode -- it's a targeted check, not
+  # general fuzzing). Each op costs 3 requests (baseline/true/false).
+  max_sqli_probe_ops: 15
+  # Slower, noisier fallback for boolean-inconclusive candidates: a
+  # SLEEP-style payload, reproduced once before being reported. Off by
+  # default since it adds real wall-clock delay per attempt.
+  attempt_time_based_sqli: false
+  max_time_based_sqli_ops: 3
+  # NoSQL-operator auth bypass on login-like operations (one request to
+  # establish a wrong-credentials baseline, then one per candidate field).
+  max_nosqli_attempts: 12
+  # JWT forgery (alg:none, weak-secret HS256, bad-signature) against ONE
+  # already-working protected operation -- a whole-run check, not per-op.
+  max_jwt_attempts: 12
+  # Replay already-successful secured operations with NO credentials at
+  # all (OWASP API2: Broken Authentication / Unauthenticated Access).
+  max_unauth_requests: 25
+  # BFLA: can the second identity (AUTH2_*) call admin/debug/internal-
+  # looking paths it shouldn't be authorized for? 0 or no AUTH2_* disables.
+  max_bfla_requests: 20
+  # Password-reset/forgot-password: token-leak + user-enumeration check
+  # (2 requests per reset-like operation found), plus an OTP-verify burst
+  # (3 requests, once per run) checking for missing lockout/rate-limiting.
+  max_password_reset_attempts: 6
+  # Mass assignment, ACTIVE: deterministically plants privileged-field
+  # values (price, balance, refund_amount, is_admin, ...) into every write
+  # op that has a same-path GET to verify against -- including fields the
+  # schema already DECLARES (the realistic case: `price` is a legitimate,
+  # documented order field, but the server shouldn't accept a client-
+  # supplied value for it on update). Does not depend on payload_gen
+  # randomly generating such a field, unlike the detector below. Costs up
+  # to 2 requests (1 write + 1 verify GET) per candidate field per op.
+  max_mass_assignment_active_requests: 40
+  # Mass assignment, reactive: one follow-up GET per finding the inline
+  # check_mass_assignment detector already surfaced organically (requires
+  # payload_gen to have sent an undeclared privileged field unprompted --
+  # unlikely under probe_mode: valid, more likely if a separate fuzz-mode
+  # pass runs) to confirm it actually persisted, not just echoed in the
+  # write's own response. 0 disables (findings stay at their original tier).
+  max_mass_assignment_verify_requests: 20
+  # Edge-closure sweep: after everything else, spend remaining budget
+  # retrying still-unverified edges (highest confidence first) with any
+  # untried real candidate -- raises success_coverage_pct /
+  # edge_verification_pct directly, ahead of adding more detector variety.
+  max_edge_closure_requests: 80
+  # Override word lists for the BFLA/login/reset path heuristics below,
+  # when a target's own path vocabulary doesn't match the generic
+  # admin/debug/login/reset defaults (see config/crapi.yaml for an example
+  # target that needs this -- "mechanic" as a second privilege level,
+  # "forget-password" instead of "forgot").
+  bfla_path_hints: []
+  login_path_hints: []
+  reset_path_hints: []
   max_discovery_layers: 3
+  # Keep at most this many static-layer candidate producers per consumer
+  # parameter (ranked by confidence); caps how much graph_reasoner's
+  # info-gain score can be inflated by a pile of low-confidence candidates
+  # all competing for the same parameter, which otherwise draws probing
+  # budget disproportionately. Runtime-verified edges are never capped.
+  # <= 0 disables.
+  max_candidates_per_consumer: 6
   info_gain_threshold: 0.05
   prefer_get_over_post: true
   batch_via_list_endpoints: true
@@ -57,12 +149,24 @@ agents:
       adversarial: 0.1
     llm_temperature: 0.7
     mutations_per_field: 5
+    # valid: dependency probes use only schema-valid values (spec examples,
+    # enums, real ids from earlier responses) and omit optional parameters,
+    # so a response is evidence about the dependency. fuzz: the original
+    # randomized strategy mix (boundary/adversarial/mutation) for every probe.
+    probe_mode: valid
   executor:
     enabled: true
     retry_max_attempts: 3
     retry_backoff_seconds: 1
     circuit_breaker_threshold: 5
     inject_trace_headers: true
+    # Minimum gap between requests (0 = unthrottled). Spotify: ~0.2-0.3.
+    min_request_interval_seconds: 0.0
+    # A 429 with Retry-After at or below this is waited out and retried; a
+    # longer one stops the run cleanly instead of hammering the API.
+    max_retry_after_seconds: 30
+    # Stop after this many consecutive 401s that survive a token refresh.
+    auth_failure_abort_threshold: 5
   oracle:
     enabled: true
     detectors:
@@ -75,6 +179,8 @@ agents:
       - unexpected_input_acceptance
       - verbose_error
       - rate_limiting
+      - mass_assignment
+      - ssrf
       - semantic_anomaly
       # semantic_anomaly is now safe to leave enabled: it's gated behind
       # is_response_interesting() (see oracle.py), so it only calls the

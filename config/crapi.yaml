@@ -1,0 +1,228 @@
+# crAPI (OWASP's "Completely Ridiculous API") -- community/workshop/identity
+# services, good for the vuln classes VAmPI doesn't have: mass assignment on
+# orders/video (price, refund_amount, internal video flags), BFLA on
+# /identity/api/v2/admin/..., SSRF on the coupon-image-fetch endpoint, and a
+# Mongo-backed mechanic/community service for NoSQL injection.
+#
+#   python -m fuzzer.main run --spec <crapi-openapi-spec.json> --config config/crapi.yaml
+#
+# .env:
+#   AUTH_MODE=login_endpoint
+#   AUTH_LOGIN_URL=http://localhost:8888/identity/api/auth/login
+#   AUTH_USERNAME=fuzzer1@example.com
+#   AUTH_PASSWORD=Fuzz!Test123
+#   AUTH2_MODE=login_endpoint
+#   AUTH2_USERNAME=fuzzer2@example.com
+#   AUTH2_PASSWORD=Fuzz!Test123
+#
+# crAPI's own path vocabulary doesn't match the generic admin/login/reset
+# word lists tuned for VAmPI/Spotify, so this config extends them explicitly
+# (see bfla_path_hints / login_path_hints / reset_path_hints below) rather
+# than relying on the defaults in orchestrator.py's _PRIVILEGED_PATH_HINT etc.
+
+runtime:
+  log_level: INFO
+  max_concurrent_requests: 2
+  default_timeout_seconds: 30
+  data_dir: ./data
+
+dependency_discovery:
+  static_only: false
+  max_probing_requests: 400  # crAPI's spec is bigger than VAmPI's across 3 services
+  max_attempts_per_op: 4
+  control_probe_on_confirm: true
+  phase_c_type_filter: true
+  exclude_methods: []
+  exclude_path_substrings: []
+  include_operations: []
+  zero_success_abort_after: 20
+
+  # ---- BOLA / unauthorized password modification ----
+  # crAPI's classic BOLA target: GET /identity/api/v2/user/videos/{video_id}
+  # and the mechanic-report endpoints both leak cross-user data by id.
+  max_bola_requests: 40
+
+  # ---- SQL injection ----
+  # crAPI's Postgres-backed identity/workshop services are the SQLi surface;
+  # the Mongo-backed community service is NOT (see NoSQLi hints instead).
+  max_sqli_probe_ops: 12
+  attempt_time_based_sqli: true
+  max_time_based_sqli_ops: 3
+
+  # ---- NoSQL injection ----
+  # The community/mechanic service is Mongo-backed; its report-search and
+  # contact-mechanic bodies are the intended target, not just the login form.
+  max_nosqli_attempts: 15
+
+  # ---- JWT weaknesses ----
+  # crAPI issues a JWT at login; this is a whole-run check, cheap regardless
+  # of spec size.
+  max_jwt_attempts: 12
+
+  # ---- Unauthenticated access ----
+  max_unauth_requests: 30
+
+  # ---- BFLA ----
+  # crAPI's actual admin surface: /identity/api/v2/admin/... . "mechanic" is
+  # included too -- the mechanic role is a second, intentionally-distinct
+  # privilege level from an ordinary user, and several workshop endpoints
+  # are meant to be mechanic-only.
+  max_bfla_requests: 25
+  bfla_path_hints: ["admin", "mechanic"]
+
+  # ---- Password reset / OTP ----
+  # crAPI's reset flow is forgot-password -> emailed OTP -> reset-password;
+  # "forget" (not just "forgot") and "otp"/"verify" all need to be in the
+  # hint or the generic default misses this entirely.
+  max_password_reset_attempts: 8
+  reset_path_hints: ["forget", "forgot-password", "reset-password", "verify-email-token", "otp", "v2-check-otp"]
+
+  # crAPI's login lives under /identity/api/auth/login -- "auth" alone in
+  # the default _LOGIN_PATH_HINT already matches "/identity/api/auth/...",
+  # so no override needed here; listed for clarity if your spec's op_ids
+  # don't include "auth" in the path.
+  login_path_hints: []
+
+  # ---- Mass assignment, active + reactive ----
+  # The whole point of this config: update_order (price/refund_amount) and
+  # update_profile_video (internal video flags) both get privileged values
+  # ACTIVELY planted (including price, which the spec almost certainly
+  # DOES declare -- the active pass plants it anyway and checks whether
+  # the server honours a client-supplied value it shouldn't), then a
+  # follow-up GET to prove the planted field actually persisted.
+  max_mass_assignment_active_requests: 50
+  max_mass_assignment_verify_requests: 25
+
+  # ---- Edge-closure sweep ----
+  # crAPI's order -> video -> mechanic-report chain is multiple hops deep;
+  # worth a larger sweep budget than VAmPI's flatter graph.
+  max_edge_closure_requests: 120
+
+  max_discovery_layers: 4  # one layer deeper than VAmPI's default -- order -> video -> mechanic report
+  max_candidates_per_consumer: 6
+  info_gain_threshold: 0.05
+  prefer_get_over_post: true
+  batch_via_list_endpoints: true
+  respect_rate_limits: true
+  response_mining_depth: 5
+  confidence_thresholds:
+    static_schema: 0.90
+    semantic: 0.75
+    llm_inferred: 0.70
+    path_hierarchy: 0.85
+    example_mined: 0.95
+    runtime_confirmed: 1.00
+
+agents:
+  spec_parser:
+    enabled: true
+    supported_formats: [openapi_3, openapi_31, swagger_2]
+  semantic:
+    enabled: true
+    embedding_model: ${EMBEDDING_MODEL}
+    similarity_threshold: 0.85
+    batch_size: 32
+    use_llm_verification: false
+  dependency:
+    enabled: true
+    strategies: [static_schema, semantic, path_hierarchy, example_mining]
+  auth:
+    enabled: true
+    supported_schemes:
+      - api_key
+      - basic
+      - bearer
+      - jwt
+      - oauth2_authorization_code
+      - oauth2_client_credentials
+      - oauth2_pkce
+    token_refresh_margin_seconds: 60
+    max_auth_retries: 3
+  payload_gen:
+    enabled: true
+    strategies: [grammar, llm_guided, mutation, boundary, adversarial]
+    strategy_weights:
+      grammar: 0.4
+      llm_guided: 0.2
+      mutation: 0.2
+      boundary: 0.1
+      adversarial: 0.1
+    llm_temperature: 0.7
+    mutations_per_field: 5
+    probe_mode: valid
+  executor:
+    enabled: true
+    retry_max_attempts: 3
+    retry_backoff_seconds: 1
+    circuit_breaker_threshold: 5
+    inject_trace_headers: true
+    min_request_interval_seconds: 0.0
+    max_retry_after_seconds: 30
+    auth_failure_abort_threshold: 5
+  oracle:
+    enabled: true
+    detectors:
+      - schema_violation
+      - state_inconsistency
+      - idempotency
+      - auth_bypass
+      - info_disclosure
+      - sensitive_field_exposure
+      - unexpected_input_acceptance
+      - verbose_error
+      - rate_limiting
+      - mass_assignment
+      - ssrf
+      - excessive_data_exposure
+    replay_verification:
+      enabled: true
+      methods: [GET, HEAD]
+      attempts: 2
+      min_severity: medium
+  recon:
+    enabled: true
+  graph_reasoner:
+    enabled: true
+    strategy: information_gain
+    epsilon: 0.1
+    use_gnn: true
+    gnn_update_frequency: 10
+
+knowledge:
+  neo4j:
+    uri: ${NEO4J_URI}
+    user: ${NEO4J_USER}
+    password: ${NEO4J_PASSWORD}
+    database: ""
+  qdrant:
+    url: ${QDRANT_URL}
+    api_key: ${QDRANT_API_KEY}
+    collection_name: fuzzer_embeddings
+    vector_size: 384
+    distance: Cosine
+  memory:
+    max_response_cache_mb: 500
+    max_session_cache_entries: 1000
+
+llm:
+  api_key: ${GROQ_API_KEY}
+  models:
+    main: ${GROQ_MODEL_MAIN}
+    light: ${GROQ_MODEL_LIGHT}
+  request_timeout_seconds: 60
+  max_retries: 2
+
+gnn:
+  architecture: graphsage
+  hidden_dim: 128
+  num_layers: 2
+  learning_rate: 0.001
+  reward_weights:
+    new_edges: 1.0
+    new_bugs: 5.0
+    coverage_gain: 0.5
+
+reporting:
+  output_dir: ./data/runs
+  formats: [json, html, sarif]
+  include_evidence: true

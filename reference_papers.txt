@@ -1,0 +1,70 @@
+REFERENCES
+
+[1] Representational State Transfer. Wikipedia.
+https://en.wikipedia.org/wiki/Representational_state_transfer
+
+[2] T. Bar. “Notifying Our Developer Ecosystem about a Photo API Bug.”
+Facebook Developers Blog, December 14, 2018.
+https://developers.facebook.com/blog/post/2018/12/14/notifying-our-developer-ecosystem-about-a-photo-api-bug/
+
+[3] Twitter. “An Incident Impacting Your Account Identity.” Twitter
+Privacy Blog, February 3, 2020.
+https://blog.x.com/en/privacy/an-incident-impacting-your-account-identity
+
+[4] V. Atlidakis, P. Godefroid, and M. Polishchuk. “RESTler: Stateful
+REST API Fuzzing.” Proceedings of ICSE, 2019.
+https://doi.org/10.1109/ICSE.2019.00083 Full paper:
+https://patricegodefroid.github.io/public_psfiles/icse2019.pdf
+
+[5] E. Viglianisi, M. Dallago, and M. Ceccato. “RESTTESTGEN: Automated
+Black-Box Testing of RESTful APIs.” Proceedings of ICST, 2020.
+https://doi.org/10.1109/ICST46399.2020.00024
+
+[6] C. Lyu et al. “MINER: A Hybrid Data-Driven Approach for REST API
+Fuzzing.” Proceedings of USENIX Security Symposium, 2023.
+https://www.usenix.org/conference/usenixsecurity23/presentation/lyu Full
+paper: https://www.usenix.org/system/files/usenixsecurity23-lyu.pdf
+Preprint: https://arxiv.org/abs/2303.02545
+
+[7] G. Deng et al. “NAUTILUS: Automated RESTful API Vulnerability
+Detection.” Proceedings of USENIX Security Symposium, 2023.
+https://www.usenix.org/conference/usenixsecurity23/presentation/deng-gelei
+Full paper:
+https://www.usenix.org/system/files/usenixsecurity23-deng-gelei.pdf
+
+[8] A. Arcuri. “Automated Black- and White-Box Testing of RESTful APIs
+With EvoMaster.” IEEE Software, 2020.
+https://doi.org/10.1109/MS.2020.3013820
+
+[9] S. Karlsson, A. Causevic, and D. Sundmark. “QuickREST:
+Property-Based Test Generation of OpenAPI-Described RESTful APIs.”
+Proceedings of ICST, 2020. https://doi.org/10.1109/ICST46399.2020.00023
+
+[10] V. Atlidakis, R. Geambasu, P. Godefroid, M. Polishchuk, and B. Ray.
+“Pythia: Grammar-Based Fuzzing of REST APIs with Coverage-guided
+Feedback and Learning-based Mutations.” arXiv:2005.11498, 2020.
+https://arxiv.org/abs/2005.11498
+
+[11] W. Du, J. Li, Y. Wang, L. Chen, R. Zhao, J. Zhu, Z. Han, Y. Wang,
+and Z. Xue. “Vulnerability-oriented Testing for RESTful APIs.”
+Proceedings of the USENIX Security Symposium, 2024.
+https://www.usenix.org/conference/usenixsecurity24/presentation/du
+
+[12] erev0s. “VAmPI — The Vulnerable API (OpenAPI 3).” GitHub
+repository. https://github.com/erev0s/VAmPI
+
+[13] OWASP. “crAPI — Completely Ridiculous API.” GitHub repository.
+https://github.com/OWASP/crAPI
+
+[14] Escape Technologies. “DAST Benchmark: Escape vs ZAP vs StackHawk on
+VAmPI and DVGA.” Escape Blog, December 2025. Vendor-published benchmark;
+not peer-reviewed. https://escape.tech/blog/dast-tools-benchmark/
+
+[15] OWASP. “OWASP API Security Top 10.”
+https://owasp.org/www-project-api-security/
+
+[16] P. Santhi Thilagam, J. Abinaya, and A. V. Bhagwat. “ScanREST:
+Security-Aware Dependency Modeling for Detecting State-Dependent REST
+API Vulnerabilities.” In Security and Trust Management, Lecture Notes in
+Computer Science, pp. 141–159.
+https://doi.org/10.1007/978-3-032-41330-7_8 

@@ -1,0 +1,2666 @@
+{
+  "generated_at": "2026-11-23T10:28:58.130240+00:00",
+  "total_requests": 82,
+  "entries": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-11-23T10:27:22.309818Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/identity/api/v2/user/videos/convert_video",
+      "op_id": "convert_profile_video",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 403,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:27:22 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Thi-S endpoint S-hould be accessed only inte-Rnally. -Fine? , endpoint_url http://crapi-identity:8080/identity/api/v2/user/videos/convert_video",
+        "status": 403
+      },
+      "latency_ms": 405.99999998812564,
+      "send_error": null
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-11-23T10:27:26.138644Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/community/api/v2/community/posts/recent",
+      "op_id": "get_recent_posts",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:27:26 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 3078.9999999979045,
+      "send_error": null
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-11-23T10:27:29.968689Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/workshop/api/shop/orders/all",
+      "op_id": "get_orders",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {
+        "limit": 30,
+        "offset": 0
+      },
+      "request_body": null,
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:27:29 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 3078.0000000086147,
+      "send_error": null
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-11-23T10:27:33.809303Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/workshop/api/management/users/all",
+      "op_id": "get_workshop_users_all",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:27:33 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 3062.000000005355,
+      "send_error": null
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-11-23T10:27:37.679675Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/workshop/api/mechanic/service_requests",
+      "op_id": "get_service_requests_for_mechanic",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {
+        "limit": 30,
+        "offset": 0
+      },
+      "request_body": null,
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:27:37 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 3062.999999994645,
+      "send_error": null
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-11-23T10:27:38.790415Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/identity/api/v2/vehicle/vehicles",
+      "op_id": "get_vehicles",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:27:38 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": [],
+      "latency_ms": 281.00000001722947,
+      "send_error": null
+    },
+    {
+      "sequence": 7,
+      "timestamp": "2026-11-23T10:27:39.631234Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/identity/api/v2/user/dashboard",
+      "op_id": "get_dashboard",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:27:39 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "id": 17,
+        "name": "Fuzzer A",
+        "email": "fuzzerA@example.com",
+        "number": "9000000001",
+        "picture_url": null,
+        "video_url": null,
+        "video_name": null,
+        "available_credit": 0.0,
+        "video_id": 0,
+        "role": "ROLE_USER"
+      },
+      "latency_ms": 125.0,
+      "send_error": null
+    },
+    {
+      "sequence": 8,
+      "timestamp": "2026-11-23T10:27:43.727090Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/workshop/api/shop/products",
+      "op_id": "get_products",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:27:43 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 3078.0000000086147,
+      "send_error": null
+    },
+    {
+      "sequence": 9,
+      "timestamp": "2026-11-23T10:27:47.790566Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/workshop/api/shop/return_qr_code",
+      "op_id": "get_workshop_qr_code",
+      "generation_strategy": "flow_probe",
+      "request_headers": {
+        "Accept": "*/*"
+      },
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:27:47 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 3062.000000005355,
+      "send_error": null
+    },
+    {
+      "sequence": 10,
+      "timestamp": "2026-11-23T10:27:51.697281Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/workshop/api/mechanic/",
+      "op_id": "get_mechanics",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:27:51 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 3062.000000005355,
+      "send_error": null
+    },
+    {
+      "sequence": 11,
+      "timestamp": "2026-11-23T10:27:55.503173Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/workshop/api/mechanic/receive_report",
+      "op_id": "create_service_report",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {
+        "mechanic_code": "TRAC_MECH1",
+        "problem_details": "My car has engine trouble, and I need urgent help!",
+        "vin": "0BZCX25UTBJ987271"
+      },
+      "request_body": null,
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:27:55 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 3062.999999994645,
+      "send_error": null
+    },
+    {
+      "sequence": 12,
+      "timestamp": "2026-11-23T10:27:56.516996Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/identity/api/v2/user/videos/0",
+      "op_id": "get_profile_video",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 404,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:27:56 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Video not found.",
+        "status": 404
+      },
+      "latency_ms": 109.99999998603016,
+      "send_error": null
+    },
+    {
+      "sequence": 13,
+      "timestamp": "2026-11-23T10:28:00.493464Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/workshop/api/shop/orders/207",
+      "op_id": "get_order_byID",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:00 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 3046.9999999913853,
+      "send_error": null
+    },
+    {
+      "sequence": 14,
+      "timestamp": "2026-11-23T10:28:01.598186Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/identity/api/v2/vehicle/1929186d-8b67-4163-a208-de52a41f7301/location",
+      "op_id": "get_location",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:01 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "carId": "1929186d-8b67-4163-a208-de52a41f7301",
+        "vehicleLocation": {
+          "id": 4,
+          "latitude": "38.206348",
+          "longitude": "-84.270172"
+        },
+        "fullName": "Test",
+        "email": "test@example.com"
+      },
+      "latency_ms": 360.000000015134,
+      "send_error": null
+    },
+    {
+      "sequence": 15,
+      "timestamp": "2026-11-23T10:28:05.452594Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/community/api/v2/community/posts/tiSTSUzh4BwtvYSLWPsqu9",
+      "op_id": "get_post",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:05 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 3062.000000005355,
+      "send_error": null
+    },
+    {
+      "sequence": 16,
+      "timestamp": "2026-11-23T10:28:09.551128Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/workshop/api/mechanic/mechanic_report",
+      "op_id": "get_report_byID",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {
+        "report_id": 2
+      },
+      "request_body": null,
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:09 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 3062.999999994645,
+      "send_error": null
+    },
+    {
+      "sequence": 17,
+      "timestamp": "2026-11-23T10:28:10.438516Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:8888/identity/api/v2/user/videos/0",
+      "op_id": "update_profile_video",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "id": 256,
+        "videoName": "jb7qsnwbd7",
+        "video_url": "8tdetiq2e0",
+        "conversion_params": "2s7rsz8w69"
+      },
+      "response_status": 404,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:10 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Sorry, Didn't get any profile video name for the user.fuzzerA@example.com",
+        "status": 404
+      },
+      "latency_ms": 155.99999998812564,
+      "send_error": null
+    },
+    {
+      "sequence": 18,
+      "timestamp": "2026-11-23T10:28:11.371466Z",
+      "method": "DELETE",
+      "endpoint": "http://localhost:8888/identity/api/v2/user/videos/0",
+      "op_id": "delete_profile_video",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 404,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:11 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Sorry, Didn't get any profile video name for the user.",
+        "status": 404
+      },
+      "latency_ms": 141.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 19,
+      "timestamp": "2026-11-23T10:28:12.422892Z",
+      "method": "DELETE",
+      "endpoint": "http://localhost:8888/identity/api/v2/admin/videos/0",
+      "op_id": "admin_delete_profile_video",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 404,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:12 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Sorry, Didn't get any profile video name for the user.",
+        "status": 404
+      },
+      "latency_ms": 93.99999998277053,
+      "send_error": null
+    },
+    {
+      "sequence": 20,
+      "timestamp": "2026-11-23T10:28:13.214353Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/v2/user/videos",
+      "op_id": "upload_profile_video",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "file": "qsjx1ucqkv",
+        "privilege": true
+      },
+      "response_status": 500,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:13 GMT",
+        "content-type": "text/plain;charset=UTF-8",
+        "content-length": "42",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": "Current request is not a multipart request",
+      "latency_ms": 62.000000005355105,
+      "send_error": null
+    },
+    {
+      "sequence": 21,
+      "timestamp": "2026-11-23T10:28:17.070332Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/community/api/v2/community/posts",
+      "op_id": "create_post",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "content": "Est maiores voluptas velit. Necessitatibus vero veniam quos nobis.",
+        "title": "Velit quia minima."
+      },
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:17 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 3062.000000005355,
+      "send_error": null
+    },
+    {
+      "sequence": 22,
+      "timestamp": "2026-11-23T10:28:18.707628Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/signup",
+      "op_id": "signup",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "Cristobal.Weissnat@example.com",
+        "name": "Cristobal.Weissnat",
+        "number": "6915656974",
+        "password": "5hmb0gvyC__hVQg"
+      },
+      "response_status": 403,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:18 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Number already registered! Number: 6915656974",
+        "status": 403
+      },
+      "latency_ms": 656.0000000172295,
+      "send_error": null
+    },
+    {
+      "sequence": 23,
+      "timestamp": "2026-11-23T10:28:19.933448Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/login",
+      "op_id": "login",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "test@example.com",
+        "password": "Test!123"
+      },
+      "response_status": 200,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:19 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "token": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ0ZXN0QGV4YW1wbGUuY29tIiwiaWF0IjoxNzk1NDI5Njk5LCJleHAiOjE3OTYwMzQ0OTksInJvbGUiOiJ1c2VyIn0.VJPDQBe_4i_rG3zgc9kGabb1vPi_g-1iU3gvPNhhsSPty7VOksx6t7MDavKJmEPVe_UB2G8WJVndtZBHw7b_eWELqMrphSFOz70Ck-CfkiR-c6nVtDUMCUOPqgKC4wkmFpmE-mfh3zn0xn1WL99PMumviGqrX1bGyQpvS6AJ5oy7H43djyWLz6HjMPduByTYnwyUviVDOcFWIOqcj36Atz4VsY-j5tWoB4jXj-OwOG6-OjR_H4DcMWLxCrpxF4f7OyxgKkegPXUGppLoH-d-LaSJRDPw8DMRG2rDfQBFlzMbxvDgUeLNeJ9YGPKbaSIMlt2GVwL4-2j0j6enOZ_qYA",
+        "type": "Bearer",
+        "message": "Login successful",
+        "mfaRequired": false
+      },
+      "latency_ms": 250.0,
+      "send_error": null
+    },
+    {
+      "sequence": 24,
+      "timestamp": "2026-11-23T10:28:21.289181Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/forget-password",
+      "op_id": "forgot_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "adam007@example.com"
+      },
+      "response_status": 200,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:21 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "OTP Sent on the provided email, adam007@example.com",
+        "status": 200
+      },
+      "latency_ms": 453.00000000861473,
+      "send_error": null
+    },
+    {
+      "sequence": 25,
+      "timestamp": "2026-11-23T10:28:22.702140Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/v3/check-otp",
+      "op_id": "check_otp_v3",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "otp": "9969",
+        "password": "5hmb0gvyC__hVQg",
+        "email": "Cristobal.Weissnat@example.com"
+      },
+      "response_status": 500,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:22 GMT",
+        "content-type": "text/plain;charset=UTF-8",
+        "content-length": "87",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": "Otp was not found for parameters {OTP Details Not Found=Cristobal.Weissnat@example.com}",
+      "latency_ms": 266.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 26,
+      "timestamp": "2026-11-23T10:28:24.183803Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/v2/check-otp",
+      "op_id": "check_otp_v2",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "otp": "9969",
+        "password": "5hmb0gvyC__hVQg",
+        "email": "Cristobal.Weissnat@example.com"
+      },
+      "response_status": 500,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:24 GMT",
+        "content-type": "text/plain;charset=UTF-8",
+        "content-length": "87",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": "Otp was not found for parameters {OTP Details Not Found=Cristobal.Weissnat@example.com}",
+      "latency_ms": 218.99999998277053,
+      "send_error": null
+    },
+    {
+      "sequence": 27,
+      "timestamp": "2026-11-23T10:28:25.186743Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/v4.0/user/login-with-token",
+      "op_id": "login_with_token",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "uv978z2t8u",
+        "token": "t5l9xc1t8i"
+      },
+      "response_status": 403,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:25 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Our security team made us remove the \"Login with token\" feature because it's not secure enough. It's not available after API version 2.7",
+        "status": 403
+      },
+      "latency_ms": 78.00000000861473,
+      "send_error": null
+    },
+    {
+      "sequence": 28,
+      "timestamp": "2026-11-23T10:28:26.587170Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/v2.7/user/login-with-token",
+      "op_id": "login_with_token_v2_7",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "irkoeydtg5",
+        "token": "cyxl50nn60"
+      },
+      "response_status": 500,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:26 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "token": null,
+        "type": "",
+        "message": "Invalid Credentials",
+        "mfaRequired": false
+      },
+      "latency_ms": 94.00000001187436,
+      "send_error": null
+    },
+    {
+      "sequence": 29,
+      "timestamp": "2026-11-23T10:28:27.592934Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/v2/user/verify-email-token",
+      "op_id": "verify_email_token",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "old_email": "Einar.Swaniawski@example.com",
+        "new_email": "Danielle.Ankunding@example.com",
+        "token": "T9O2s6i3C7o2E8l7X5Y4"
+      },
+      "response_status": 500,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:27 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Sorry, Token did't match",
+        "status": 500
+      },
+      "latency_ms": 94.00000001187436,
+      "send_error": null
+    },
+    {
+      "sequence": 30,
+      "timestamp": "2026-11-23T10:28:28.394560Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/v2/user/pictures",
+      "op_id": "update_profile_pic",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "file": "nmwin4umhf",
+        "is_superuser": true
+      },
+      "response_status": 500,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:28 GMT",
+        "content-type": "text/plain;charset=UTF-8",
+        "content-length": "42",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": "Current request is not a multipart request",
+      "latency_ms": 94.00000001187436,
+      "send_error": null
+    },
+    {
+      "sequence": 31,
+      "timestamp": "2026-11-23T10:28:29.287284Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/v2/vehicle/add_vehicle",
+      "op_id": "add_vehicle",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "pincode": "9896",
+        "vin": "0IOJO38SMVL663989",
+        "admin": true
+      },
+      "response_status": 403,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:29 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Sorry, This Vehicle is already added.",
+        "status": 403
+      },
+      "latency_ms": 78.00000000861473,
+      "send_error": null
+    },
+    {
+      "sequence": 32,
+      "timestamp": "2026-11-23T10:28:30.118862Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/v2/vehicle/resend_email",
+      "op_id": "vehicle_resend_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:30 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Your newly purchased Vehicle Details have been sent to you email address. If you have used example.com email, check your email using the MailHog web portal. ",
+        "status": 200
+      },
+      "latency_ms": 171.99999999138527,
+      "send_error": null
+    },
+    {
+      "sequence": 33,
+      "timestamp": "2026-11-23T10:28:34.092479Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/community/api/v2/coupon/new-coupon",
+      "op_id": "add_new_coupon",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "coupon_code": "nqo3ysxlbl",
+        "amount": "otoud5dvi0"
+      },
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:34 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 3094.0000000118744,
+      "send_error": null
+    },
+    {
+      "sequence": 34,
+      "timestamp": "2026-11-23T10:28:37.903759Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/community/api/v2/coupon/validate-coupon",
+      "op_id": "validate_coupon",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "coupon_code": "9ajpw774xx"
+      },
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:37 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 3078.0000000086147,
+      "send_error": null
+    },
+    {
+      "sequence": 35,
+      "timestamp": "2026-11-23T10:28:42.696117Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/workshop/api/shop/products",
+      "op_id": "add_new_product",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "name": "qwikrggw06",
+        "price": "x055tlyx3k",
+        "image_url": "wk3bfxm4nb",
+        "is_admin": true
+      },
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:42 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 3062.000000005355,
+      "send_error": null
+    },
+    {
+      "sequence": 36,
+      "timestamp": "2026-11-23T10:28:44.346756Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/workshop/api/shop/apply_coupon",
+      "op_id": "apply_coupon",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "amount": 481,
+        "coupon_code": "du153sdut4",
+        "is_admin": true
+      },
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:44 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 37,
+      "timestamp": "2026-11-23T10:28:46.116320Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/workshop/api/merchant/contact_mechanic",
+      "op_id": "contact_mechanic",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "number_of_repeats": 217.77,
+        "mechanic_api": "6pxttlmanx",
+        "vin": "pgxwvr7kkm",
+        "repeat_request_if_failed": true,
+        "problem_details": "mwy6p7b1eg",
+        "mechanic_code": "tekq88tr6p",
+        "permissions": true
+      },
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:46 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 14.999999984866008,
+      "send_error": null
+    },
+    {
+      "sequence": 38,
+      "timestamp": "2026-11-23T10:28:47.796515Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/workshop/api/mechanic/signup",
+      "op_id": "mechanic_signup",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "name": "d28nkrhw18",
+        "email": "0y05e0@example.com",
+        "number": "nsnwtuy4dd",
+        "password": "hoymuzikhw",
+        "mechanic_code": "mve4wb0zx7"
+      },
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:47 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 15.999999974155799,
+      "send_error": null
+    },
+    {
+      "sequence": 39,
+      "timestamp": "2026-11-23T10:28:48.884286Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:8888/workshop/api/shop/orders/972",
+      "op_id": "update_order",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "product_id": 1,
+        "quantity": 1
+      },
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:48 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 40,
+      "timestamp": "2026-11-23T10:28:49.701365Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/workshop/api/shop/orders/return_order",
+      "op_id": "return_order",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {
+        "order_id": 33
+      },
+      "request_body": null,
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:49 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 41,
+      "timestamp": "2026-11-23T10:28:50.489373Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/workshop/api/shop/orders",
+      "op_id": "create_order",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "product_id": 1,
+        "quantity": 1
+      },
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:50 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 42,
+      "timestamp": "2026-11-23T10:28:51.382104Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/community/api/v2/community/posts/tiSTSUzh4BwtvYSLWPsqu9/comment",
+      "op_id": "post_comment",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "content": "Porro aut ratione et."
+      },
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:51 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 43,
+      "timestamp": "2026-11-23T10:28:51.513668Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:8888/identity/api/v2/user/videos/0",
+      "op_id": "update_profile_video",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "id": 551,
+        "videoName": "jmqfny6n6i",
+        "video_url": "https://attacker.example/planted.mp4",
+        "conversion_params": "fx87o2ub6b",
+        "is_admin": true
+      },
+      "response_status": 404,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:51 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Sorry, Didn't get any profile video name for the user.fuzzerA@example.com",
+        "status": 404
+      },
+      "latency_ms": 125.0,
+      "send_error": null
+    },
+    {
+      "sequence": 44,
+      "timestamp": "2026-11-23T10:28:51.626679Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:8888/identity/api/v2/user/videos/0",
+      "op_id": "update_profile_video",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "id": 203,
+        "videoName": "nx7dvo91se",
+        "video_url": "1zbk40k5ru",
+        "conversion_params": "ctzajp02tp",
+        "isAdmin": true
+      },
+      "response_status": 404,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:51 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Sorry, Didn't get any profile video name for the user.fuzzerA@example.com",
+        "status": 404
+      },
+      "latency_ms": 108.99999999674037,
+      "send_error": null
+    },
+    {
+      "sequence": 45,
+      "timestamp": "2026-11-23T10:28:51.712408Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:8888/identity/api/v2/user/videos/0",
+      "op_id": "update_profile_video",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "id": 352,
+        "videoName": "b7eumh7axf",
+        "video_url": "8omaaf322p",
+        "conversion_params": "it275tw53p",
+        "is_admin": true
+      },
+      "response_status": 404,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:51 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Sorry, Didn't get any profile video name for the user.fuzzerA@example.com",
+        "status": 404
+      },
+      "latency_ms": 78.00000000861473,
+      "send_error": null
+    },
+    {
+      "sequence": 46,
+      "timestamp": "2026-11-23T10:28:51.793685Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:8888/identity/api/v2/user/videos/0",
+      "op_id": "update_profile_video",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "id": 354,
+        "videoName": "6bf0ecxuoj",
+        "video_url": "2ih4jep1jf",
+        "conversion_params": "1afb0sdpxu",
+        "role": "admin"
+      },
+      "response_status": 404,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:51 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Sorry, Didn't get any profile video name for the user.fuzzerA@example.com",
+        "status": 404
+      },
+      "latency_ms": 93.99999998277053,
+      "send_error": null
+    },
+    {
+      "sequence": 47,
+      "timestamp": "2026-11-23T10:28:51.899220Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:8888/identity/api/v2/user/videos/0",
+      "op_id": "update_profile_video",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "id": 739,
+        "videoName": "7g3z2yobyw",
+        "video_url": "1hl4rm6p4u",
+        "conversion_params": "anfuo1jz7p",
+        "admin": true,
+        "price": 0.01
+      },
+      "response_status": 404,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:51 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Sorry, Didn't get any profile video name for the user.fuzzerA@example.com",
+        "status": 404
+      },
+      "latency_ms": 94.00000001187436,
+      "send_error": null
+    },
+    {
+      "sequence": 48,
+      "timestamp": "2026-11-23T10:28:51.998190Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:8888/identity/api/v2/user/videos/0",
+      "op_id": "update_profile_video",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "id": 708,
+        "videoName": "qbe51wfmjl",
+        "video_url": "8hcrnzrkwe",
+        "conversion_params": "jzzxacvux3",
+        "balance": 999999.99
+      },
+      "response_status": 404,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:51 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Sorry, Didn't get any profile video name for the user.fuzzerA@example.com",
+        "status": 404
+      },
+      "latency_ms": 108.99999999674037,
+      "send_error": null
+    },
+    {
+      "sequence": 49,
+      "timestamp": "2026-11-23T10:28:52.005028Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/workshop/api/shop/products",
+      "op_id": "add_new_product",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "name": "007o5i07d1",
+        "price": 0.01,
+        "image_url": "w94eh5m58e"
+      },
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:52 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 50,
+      "timestamp": "2026-11-23T10:28:52.011807Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/workshop/api/shop/products",
+      "op_id": "add_new_product",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "name": "0s286nqh5r",
+        "price": "03i725tcf8",
+        "image_url": "qvlgztlgok",
+        "isAdmin": true
+      },
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:52 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 51,
+      "timestamp": "2026-11-23T10:28:52.017887Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/workshop/api/shop/products",
+      "op_id": "add_new_product",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "name": "g165bnf7te",
+        "price": "m59lv7zsee",
+        "image_url": "7g6zb7zgdo",
+        "is_admin": true
+      },
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:52 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 52,
+      "timestamp": "2026-11-23T10:28:52.027044Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/workshop/api/shop/products",
+      "op_id": "add_new_product",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "name": "ol4lkzwc42",
+        "price": "tgd597re0g",
+        "image_url": "vutsnvrj61",
+        "role": "admin"
+      },
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:52 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 53,
+      "timestamp": "2026-11-23T10:28:52.028162Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/workshop/api/shop/products",
+      "op_id": "add_new_product",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "name": "wkpkmarmvo",
+        "price": "bol1bna5t9",
+        "image_url": "s7a2x6zc13",
+        "isAdmin": true,
+        "balance": 999999.99
+      },
+      "response_status": null,
+      "response_headers": {},
+      "response_body": null,
+      "latency_ms": null,
+      "send_error": "Circuit breaker open for add_new_product (5 consecutive failures)"
+    },
+    {
+      "sequence": 54,
+      "timestamp": "2026-11-23T10:28:52.336196Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/login",
+      "op_id": "login",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "test@example.com",
+        "password": "Test!123"
+      },
+      "response_status": 200,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:52 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "token": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ0ZXN0QGV4YW1wbGUuY29tIiwiaWF0IjoxNzk1NDI5NzMyLCJleHAiOjE3OTYwMzQ1MzIsInJvbGUiOiJ1c2VyIn0.hGyD6hy_5X5H7aXqMs4Jovx2Wdts25VTfebsqA14wSIGeu3U4Uy2kuMCRh93xb1IcsZhdjohsAZUYLL8kHhxP_6Rr1ZcSjsVK0lpwHVXmINbyOoRlDVRp2AV2mML6jqU3iqaCZPApgWq1oEztcoX7k68YCVeofyMlR6e4gdaNBHwTFjMUsHP-1atH5ZmmE18ISJN8atv3gKb4iLA-Or8SMk_ZENhbJ8pPAfzZ7JMjWv8FwxWS5RSaoHbtC7EqVSRPctMwZOqkmkBqEhhY71Ru5QuFCqoNQ4C9VVcpvrGiFndTa1shlZJhcGgqDQ5_C2kx4wwK5Sp-B6Ol-MHCaWM0w",
+        "type": "Bearer",
+        "message": "Login successful",
+        "mfaRequired": false
+      },
+      "latency_ms": 296.99999999138527,
+      "send_error": null
+    },
+    {
+      "sequence": 55,
+      "timestamp": "2026-11-23T10:28:52.488899Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/login",
+      "op_id": "login",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": {
+          "$ne": null
+        },
+        "password": "Test!123"
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:52 GMT",
+        "content-type": "application/problem+json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Failed to read request",
+        "instance": "/identity/api/auth/login"
+      },
+      "latency_ms": 155.99999998812564,
+      "send_error": null
+    },
+    {
+      "sequence": 56,
+      "timestamp": "2026-11-23T10:28:52.588601Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/login",
+      "op_id": "login",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "test@example.com",
+        "password": {
+          "$ne": null
+        }
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:52 GMT",
+        "content-type": "application/problem+json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Failed to read request",
+        "instance": "/identity/api/auth/login"
+      },
+      "latency_ms": 94.00000001187436,
+      "send_error": null
+    },
+    {
+      "sequence": 57,
+      "timestamp": "2026-11-23T10:28:52.687091Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/v4.0/user/login-with-token",
+      "op_id": "login_with_token",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "exzqik8ygw",
+        "token": "pjr8upvv1d"
+      },
+      "response_status": 403,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:52 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Our security team made us remove the \"Login with token\" feature because it's not secure enough. It's not available after API version 2.7",
+        "status": 403
+      },
+      "latency_ms": 92.99999999348074,
+      "send_error": null
+    },
+    {
+      "sequence": 58,
+      "timestamp": "2026-11-23T10:28:52.777047Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/v4.0/user/login-with-token",
+      "op_id": "login_with_token",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": {
+          "$ne": null
+        },
+        "token": "pjr8upvv1d"
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:52 GMT",
+        "content-type": "application/problem+json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Failed to read request",
+        "instance": "/identity/api/auth/v4.0/user/login-with-token"
+      },
+      "latency_ms": 94.00000001187436,
+      "send_error": null
+    },
+    {
+      "sequence": 59,
+      "timestamp": "2026-11-23T10:28:52.803880Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/v4.0/user/login-with-token",
+      "op_id": "login_with_token",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "exzqik8ygw",
+        "token": {
+          "$ne": null
+        }
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:52 GMT",
+        "content-type": "application/problem+json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Failed to read request",
+        "instance": "/identity/api/auth/v4.0/user/login-with-token"
+      },
+      "latency_ms": 15.999999974155799,
+      "send_error": null
+    },
+    {
+      "sequence": 60,
+      "timestamp": "2026-11-23T10:28:52.894336Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/v2.7/user/login-with-token",
+      "op_id": "login_with_token_v2_7",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "iqmon9vp9a",
+        "token": "9d52oiiw7s",
+        "permissions": true
+      },
+      "response_status": 500,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:52 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "token": null,
+        "type": "",
+        "message": "Invalid Credentials",
+        "mfaRequired": false
+      },
+      "latency_ms": 94.00000001187436,
+      "send_error": null
+    },
+    {
+      "sequence": 61,
+      "timestamp": "2026-11-23T10:28:52.982942Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/v2.7/user/login-with-token",
+      "op_id": "login_with_token_v2_7",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": {
+          "$ne": null
+        },
+        "token": "9d52oiiw7s",
+        "permissions": true
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:52 GMT",
+        "content-type": "application/problem+json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Failed to read request",
+        "instance": "/identity/api/auth/v2.7/user/login-with-token"
+      },
+      "latency_ms": 92.99999999348074,
+      "send_error": null
+    },
+    {
+      "sequence": 62,
+      "timestamp": "2026-11-23T10:28:53.082899Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/v2.7/user/login-with-token",
+      "op_id": "login_with_token_v2_7",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "iqmon9vp9a",
+        "token": {
+          "$ne": null
+        },
+        "permissions": true
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:53 GMT",
+        "content-type": "application/problem+json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Failed to read request",
+        "instance": "/identity/api/auth/v2.7/user/login-with-token"
+      },
+      "latency_ms": 94.00000001187436,
+      "send_error": null
+    },
+    {
+      "sequence": 63,
+      "timestamp": "2026-11-23T10:28:53.108911Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/signup",
+      "op_id": "signup",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "Cristobal.Weissnat@example.com",
+        "name": "Cristobal.Weissnat",
+        "number": "6915656974",
+        "password": "5hmb0gvyC__hVQg"
+      },
+      "response_status": 403,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:53 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Number already registered! Number: 6915656974",
+        "status": 403
+      },
+      "latency_ms": 30.999999988125637,
+      "send_error": null
+    },
+    {
+      "sequence": 64,
+      "timestamp": "2026-11-23T10:28:53.196082Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/signup",
+      "op_id": "signup",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": {
+          "$ne": null
+        },
+        "name": "Cristobal.Weissnat",
+        "number": "6915656974",
+        "password": "5hmb0gvyC__hVQg"
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:53 GMT",
+        "content-type": "application/problem+json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Failed to read request",
+        "instance": "/identity/api/auth/signup"
+      },
+      "latency_ms": 78.00000000861473,
+      "send_error": null
+    },
+    {
+      "sequence": 65,
+      "timestamp": "2026-11-23T10:28:53.298730Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/signup",
+      "op_id": "signup",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "Cristobal.Weissnat@example.com",
+        "name": "Cristobal.Weissnat",
+        "number": "6915656974",
+        "password": {
+          "$ne": null
+        }
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:53 GMT",
+        "content-type": "application/problem+json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Failed to read request",
+        "instance": "/identity/api/auth/signup"
+      },
+      "latency_ms": 109.99999998603016,
+      "send_error": null
+    },
+    {
+      "sequence": 66,
+      "timestamp": "2026-11-23T10:28:53.488571Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/forget-password",
+      "op_id": "forgot_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "adam007@example.com",
+        "is_superuser": true
+      },
+      "response_status": 200,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:53 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "OTP Sent on the provided email, adam007@example.com",
+        "status": 200
+      },
+      "latency_ms": 187.0000000053551,
+      "send_error": null
+    },
+    {
+      "sequence": 67,
+      "timestamp": "2026-11-23T10:28:53.508567Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/forget-password",
+      "op_id": "forgot_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": {
+          "$ne": null
+        },
+        "is_superuser": true
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:53 GMT",
+        "content-type": "application/problem+json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Failed to read request",
+        "instance": "/identity/api/auth/forget-password"
+      },
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 68,
+      "timestamp": "2026-11-23T10:28:53.578513Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/v3/check-otp",
+      "op_id": "check_otp_v3",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "otp": "9969",
+        "password": "5hmb0gvyC__hVQg",
+        "email": "Cristobal.Weissnat@example.com",
+        "isSuperuser": true
+      },
+      "response_status": 500,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:53 GMT",
+        "content-type": "text/plain;charset=UTF-8",
+        "content-length": "87",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": "Otp was not found for parameters {OTP Details Not Found=Cristobal.Weissnat@example.com}",
+      "latency_ms": 78.00000000861473,
+      "send_error": null
+    },
+    {
+      "sequence": 69,
+      "timestamp": "2026-11-23T10:28:54.482453Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/identity/api/v2/vehicle/vehicles",
+      "op_id": "get_vehicles",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:54 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": [],
+      "latency_ms": 46.999999991385266,
+      "send_error": null
+    },
+    {
+      "sequence": 70,
+      "timestamp": "2026-11-23T10:28:54.574112Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/identity/api/v2/user/dashboard",
+      "op_id": "get_dashboard",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 404,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:54 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Given Email is not registered! ",
+        "status": 404
+      },
+      "latency_ms": 62.000000005355105,
+      "send_error": null
+    },
+    {
+      "sequence": 71,
+      "timestamp": "2026-11-23T10:28:55.389451Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/identity/api/v2/vehicle/vehicles",
+      "op_id": "get_vehicles",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:55 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": [],
+      "latency_ms": 109.99999998603016,
+      "send_error": null
+    },
+    {
+      "sequence": 72,
+      "timestamp": "2026-11-23T10:28:56.383917Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/v2/vehicle/resend_email",
+      "op_id": "vehicle_resend_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:56 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Your newly purchased Vehicle Details have been sent to you email address. If you have used example.com email, check your email using the MailHog web portal. ",
+        "status": 200
+      },
+      "latency_ms": 187.9999999946449,
+      "send_error": null
+    },
+    {
+      "sequence": 73,
+      "timestamp": "2026-11-23T10:28:57.380009Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/identity/api/v2/vehicle/1929186d-8b67-4163-a208-de52a41f7301/location",
+      "op_id": "get_location",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:57 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "carId": "1929186d-8b67-4163-a208-de52a41f7301",
+        "vehicleLocation": {
+          "id": 4,
+          "latitude": "38.206348",
+          "longitude": "-84.270172"
+        },
+        "fullName": "Test",
+        "email": "test@example.com"
+      },
+      "latency_ms": 78.00000000861473,
+      "send_error": null
+    },
+    {
+      "sequence": 74,
+      "timestamp": "2026-11-23T10:28:57.385913Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/workshop/api/mechanic/",
+      "op_id": "get_mechanics",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:57 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 75,
+      "timestamp": "2026-11-23T10:28:57.390834Z",
+      "method": "GET",
+      "endpoint": "http://localhost:8888/workshop/api/mechanic/service_requests",
+      "op_id": "get_service_requests_for_mechanic",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {
+        "limit": 30,
+        "offset": 0
+      },
+      "request_body": null,
+      "response_status": 502,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:57 GMT",
+        "content-type": "text/html",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive"
+      },
+      "response_body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>openresty/1.27.1.2</center>\r\n</body>\r\n</html>\r\n",
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 76,
+      "timestamp": "2026-11-23T10:28:57.487759Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/forget-password",
+      "op_id": "forgot_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "adam007@example.com",
+        "privilege": true
+      },
+      "response_status": 200,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:57 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "OTP Sent on the provided email, adam007@example.com",
+        "status": 200
+      },
+      "latency_ms": 92.99999999348074,
+      "send_error": null
+    },
+    {
+      "sequence": 77,
+      "timestamp": "2026-11-23T10:28:57.576231Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/forget-password",
+      "op_id": "forgot_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "nonexistent-5476dd1b7c58@example.invalid",
+        "privilege": true
+      },
+      "response_status": 404,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:57 GMT",
+        "content-type": "application/json",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": {
+        "message": "Given Email is not registered! nonexistent-5476dd1b7c58@example.invalid",
+        "status": 404
+      },
+      "latency_ms": 94.00000001187436,
+      "send_error": null
+    },
+    {
+      "sequence": 78,
+      "timestamp": "2026-11-23T10:28:57.686490Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/v3/check-otp",
+      "op_id": "check_otp_v3",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "otp": "000000",
+        "password": "5hmb0gvyC__hVQg",
+        "email": "Cristobal.Weissnat@example.com"
+      },
+      "response_status": 500,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:57 GMT",
+        "content-type": "text/plain;charset=UTF-8",
+        "content-length": "87",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": "Otp was not found for parameters {OTP Details Not Found=Cristobal.Weissnat@example.com}",
+      "latency_ms": 108.99999999674037,
+      "send_error": null
+    },
+    {
+      "sequence": 79,
+      "timestamp": "2026-11-23T10:28:57.790955Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/v3/check-otp",
+      "op_id": "check_otp_v3",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "otp": "123456",
+        "password": "5hmb0gvyC__hVQg",
+        "email": "Cristobal.Weissnat@example.com"
+      },
+      "response_status": 500,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:57 GMT",
+        "content-type": "text/plain;charset=UTF-8",
+        "content-length": "87",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": "Otp was not found for parameters {OTP Details Not Found=Cristobal.Weissnat@example.com}",
+      "latency_ms": 94.00000001187436,
+      "send_error": null
+    },
+    {
+      "sequence": 80,
+      "timestamp": "2026-11-23T10:28:57.894941Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/v3/check-otp",
+      "op_id": "check_otp_v3",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "otp": "111111",
+        "password": "5hmb0gvyC__hVQg",
+        "email": "Cristobal.Weissnat@example.com"
+      },
+      "response_status": 500,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:57 GMT",
+        "content-type": "text/plain;charset=UTF-8",
+        "content-length": "87",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": "Otp was not found for parameters {OTP Details Not Found=Cristobal.Weissnat@example.com}",
+      "latency_ms": 109.99999998603016,
+      "send_error": null
+    },
+    {
+      "sequence": 81,
+      "timestamp": "2026-11-23T10:28:57.987440Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/v2/check-otp",
+      "op_id": "check_otp_v2",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "otp": "9969",
+        "password": "5hmb0gvyC__hVQg",
+        "email": "Cristobal.Weissnat@example.com"
+      },
+      "response_status": 500,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:57 GMT",
+        "content-type": "text/plain;charset=UTF-8",
+        "content-length": "87",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": "Otp was not found for parameters {OTP Details Not Found=Cristobal.Weissnat@example.com}",
+      "latency_ms": 92.99999999348074,
+      "send_error": null
+    },
+    {
+      "sequence": 82,
+      "timestamp": "2026-11-23T10:28:58.079901Z",
+      "method": "POST",
+      "endpoint": "http://localhost:8888/identity/api/auth/v2/check-otp",
+      "op_id": "check_otp_v2",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "otp": "nonexistent-c51fd3f7aa85@example.invalid",
+        "password": "nonexistent-7aae3891d77e@example.invalid",
+        "email": "nonexistent-de5fb772c49d@example.invalid"
+      },
+      "response_status": 500,
+      "response_headers": {
+        "server": "openresty/1.27.1.2",
+        "date": "Mon, 23 Nov 2026 10:28:58 GMT",
+        "content-type": "text/plain;charset=UTF-8",
+        "content-length": "86",
+        "connection": "keep-alive",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "0",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
+        "x-frame-options": "DENY"
+      },
+      "response_body": "User was not found for parameters {userEmail=nonexistent-de5fb772c49d@example.invalid}",
+      "latency_ms": 94.00000001187436,
+      "send_error": null
+    }
+  ]
+}

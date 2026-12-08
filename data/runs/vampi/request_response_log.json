@@ -1,0 +1,2277 @@
+{
+  "generated_at": "2026-11-11T07:13:16.925604+00:00",
+  "total_requests": 82,
+  "entries": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-11-11T07:13:06.688493Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/",
+      "op_id": "api_views.main.basic",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:06 GMT",
+        "content-type": "application/json",
+        "content-length": "271",
+        "connection": "close"
+      },
+      "response_body": {
+        "message": "VAmPI the Vulnerable API",
+        "help": "VAmPI is a vulnerable on purpose API. It was created in order to evaluate the efficiency of third party tools in identifying vulnerabilities in APIs but it can also be used in learning/teaching purposes.",
+        "vulnerable": 1
+      },
+      "latency_ms": 15.000000013969839,
+      "send_error": null
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-11-11T07:13:06.886058Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/users/v1",
+      "op_id": "api_views.users.get_all_users",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:06 GMT",
+        "content-type": "application/json",
+        "content-length": "534",
+        "connection": "close"
+      },
+      "response_body": {
+        "users": [
+          {
+            "email": "mail1@mail.com",
+            "username": "name1"
+          },
+          {
+            "email": "mail2@mail.com",
+            "username": "name2"
+          },
+          {
+            "email": "admin@mail.com",
+            "username": "admin"
+          },
+          {
+            "email": "f1@example.com",
+            "username": "fuzzer1"
+          },
+          {
+            "email": "f2@example.com",
+            "username": "fuzzer2"
+          },
+          {
+            "email": "mail3@mail.com",
+            "username": "fuzzerA1"
+          },
+          {
+            "email": "a2@example.com",
+            "username": "fuzzerA2"
+          }
+        ]
+      },
+      "latency_ms": 14.999999955762178,
+      "send_error": null
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-11-11T07:13:07.067030Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/users/v1/_debug",
+      "op_id": "api_views.users.debug",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:07 GMT",
+        "content-type": "application/json",
+        "content-length": "890",
+        "connection": "close"
+      },
+      "response_body": {
+        "users": [
+          {
+            "admin": false,
+            "email": "mail1@mail.com",
+            "password": "pass4",
+            "username": "name1"
+          },
+          {
+            "admin": false,
+            "email": "mail2@mail.com",
+            "password": "pass2",
+            "username": "name2"
+          },
+          {
+            "admin": true,
+            "email": "admin@mail.com",
+            "password": "pass1",
+            "username": "admin"
+          },
+          {
+            "admin": false,
+            "email": "f1@example.com",
+            "password": "Fuzz!Test123",
+            "username": "fuzzer1"
+          },
+          {
+            "admin": false,
+            "email": "f2@example.com",
+            "password": "Fuzz!Test123",
+            "username": "fuzzer2"
+          },
+          {
+            "admin": false,
+            "email": "mail3@mail.com",
+            "password": "pass4",
+            "username": "fuzzerA1"
+          },
+          {
+            "admin": false,
+            "email": "a2@example.com",
+            "password": "pass4",
+            "username": "fuzzerA2"
+          }
+        ]
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-11-11T07:13:07.098547Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/users/v1/_debug",
+      "op_id": "api_views.users.debug",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:07 GMT",
+        "content-type": "application/json",
+        "content-length": "890",
+        "connection": "close"
+      },
+      "response_body": {
+        "users": [
+          {
+            "admin": false,
+            "email": "mail1@mail.com",
+            "password": "pass4",
+            "username": "name1"
+          },
+          {
+            "admin": false,
+            "email": "mail2@mail.com",
+            "password": "pass2",
+            "username": "name2"
+          },
+          {
+            "admin": true,
+            "email": "admin@mail.com",
+            "password": "pass1",
+            "username": "admin"
+          },
+          {
+            "admin": false,
+            "email": "f1@example.com",
+            "password": "Fuzz!Test123",
+            "username": "fuzzer1"
+          },
+          {
+            "admin": false,
+            "email": "f2@example.com",
+            "password": "Fuzz!Test123",
+            "username": "fuzzer2"
+          },
+          {
+            "admin": false,
+            "email": "mail3@mail.com",
+            "password": "pass4",
+            "username": "fuzzerA1"
+          },
+          {
+            "admin": false,
+            "email": "a2@example.com",
+            "password": "pass4",
+            "username": "fuzzerA2"
+          }
+        ]
+      },
+      "latency_ms": 32.00000000651926,
+      "send_error": null
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-11-11T07:13:07.108133Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/users/v1/_debug",
+      "op_id": "api_views.users.debug",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:07 GMT",
+        "content-type": "application/json",
+        "content-length": "890",
+        "connection": "close"
+      },
+      "response_body": {
+        "users": [
+          {
+            "admin": false,
+            "email": "mail1@mail.com",
+            "password": "pass4",
+            "username": "name1"
+          },
+          {
+            "admin": false,
+            "email": "mail2@mail.com",
+            "password": "pass2",
+            "username": "name2"
+          },
+          {
+            "admin": true,
+            "email": "admin@mail.com",
+            "password": "pass1",
+            "username": "admin"
+          },
+          {
+            "admin": false,
+            "email": "f1@example.com",
+            "password": "Fuzz!Test123",
+            "username": "fuzzer1"
+          },
+          {
+            "admin": false,
+            "email": "f2@example.com",
+            "password": "Fuzz!Test123",
+            "username": "fuzzer2"
+          },
+          {
+            "admin": false,
+            "email": "mail3@mail.com",
+            "password": "pass4",
+            "username": "fuzzerA1"
+          },
+          {
+            "admin": false,
+            "email": "a2@example.com",
+            "password": "pass4",
+            "username": "fuzzerA2"
+          }
+        ]
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-11-11T07:13:07.540908Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/me",
+      "op_id": "api_views.users.me",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:07 GMT",
+        "content-type": "application/json",
+        "content-length": "98",
+        "connection": "close"
+      },
+      "response_body": {
+        "data": {
+          "admin": false,
+          "email": "mail3@mail.com",
+          "username": "fuzzerA1"
+        },
+        "status": "success"
+      },
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 7,
+      "timestamp": "2026-11-11T07:13:07.773914Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/books/v1",
+      "op_id": "api_views.books.get_all_books",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:07 GMT",
+        "content-type": "application/json",
+        "content-length": "296",
+        "connection": "close"
+      },
+      "response_body": {
+        "Books": [
+          {
+            "book_title": "bookTitle4",
+            "user": "name1"
+          },
+          {
+            "book_title": "bookTitle84",
+            "user": "name2"
+          },
+          {
+            "book_title": "bookTitle1",
+            "user": "admin"
+          },
+          {
+            "book_title": "book99",
+            "user": "fuzzerA1"
+          }
+        ]
+      },
+      "latency_ms": 30.999999959021807,
+      "send_error": null
+    },
+    {
+      "sequence": 8,
+      "timestamp": "2026-11-11T07:13:07.972798Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/books/v1/book99",
+      "op_id": "api_views.books.get_by_title",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:07 GMT",
+        "content-type": "application/json",
+        "content-length": "70",
+        "connection": "close"
+      },
+      "response_body": {
+        "book_title": "book99",
+        "owner": "fuzzerA1",
+        "secret": "pass1secret"
+      },
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 9,
+      "timestamp": "2026-11-11T07:13:07.996040Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/books/v1/book99",
+      "op_id": "api_views.books.get_by_title",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:07 GMT",
+        "content-type": "application/json",
+        "content-length": "70",
+        "connection": "close"
+      },
+      "response_body": {
+        "book_title": "book99",
+        "owner": "fuzzerA1",
+        "secret": "pass1secret"
+      },
+      "latency_ms": 31.000000017229468,
+      "send_error": null
+    },
+    {
+      "sequence": 10,
+      "timestamp": "2026-11-11T07:13:08.011363Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/books/v1/book99",
+      "op_id": "api_views.books.get_by_title",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:08 GMT",
+        "content-type": "application/json",
+        "content-length": "70",
+        "connection": "close"
+      },
+      "response_body": {
+        "book_title": "book99",
+        "owner": "fuzzerA1",
+        "secret": "pass1secret"
+      },
+      "latency_ms": 14.999999955762178,
+      "send_error": null
+    },
+    {
+      "sequence": 11,
+      "timestamp": "2026-11-11T07:13:08.389338Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/books/v1/control-337c325940b7",
+      "op_id": "api_views.books.get_by_title",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 404,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:08 GMT",
+        "content-type": "application/json",
+        "content-length": "49",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Book not found!"
+      },
+      "latency_ms": 30.999999959021807,
+      "send_error": null
+    },
+    {
+      "sequence": 12,
+      "timestamp": "2026-11-11T07:13:08.784421Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2",
+      "op_id": "api_views.users.get_by_username",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:08 GMT",
+        "content-type": "application/json",
+        "content-length": "51",
+        "connection": "close"
+      },
+      "response_body": {
+        "username": "fuzzerA2",
+        "email": "a2@example.com"
+      },
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 13,
+      "timestamp": "2026-11-11T07:13:08.810856Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/users/v1/control-f7e6dda6849e",
+      "op_id": "api_views.users.get_by_username",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 404,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:08 GMT",
+        "content-type": "application/json",
+        "content-length": "48",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "User not found"
+      },
+      "latency_ms": 31.000000017229468,
+      "send_error": null
+    },
+    {
+      "sequence": 14,
+      "timestamp": "2026-11-11T07:13:09.163666Z",
+      "method": "POST",
+      "endpoint": "http://localhost:5000/books/v1",
+      "op_id": "api_views.books.add_new_book",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "book_title": "book99",
+        "secret": "pass1secret"
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:09 GMT",
+        "content-type": "application/json",
+        "content-length": "54",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Book Already exists!"
+      },
+      "latency_ms": 32.00000000651926,
+      "send_error": null
+    },
+    {
+      "sequence": 15,
+      "timestamp": "2026-11-11T07:13:09.350386Z",
+      "method": "POST",
+      "endpoint": "http://localhost:5000/users/v1/register",
+      "op_id": "api_views.users.register_user",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "username": "name1",
+        "password": "pass1",
+        "email": "user@tempmail.com"
+      },
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:09 GMT",
+        "content-type": "application/json",
+        "content-length": "69",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "User already exists. Please Log in."
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 16,
+      "timestamp": "2026-11-11T07:13:09.532884Z",
+      "method": "POST",
+      "endpoint": "http://localhost:5000/users/v1/login",
+      "op_id": "api_views.users.login_user",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "username": "name1",
+        "password": "pass1"
+      },
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:09 GMT",
+        "content-type": "application/json",
+        "content-length": "81",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Password is not correct for the given username."
+      },
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 17,
+      "timestamp": "2026-11-11T07:13:09.931286Z",
+      "method": "DELETE",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2",
+      "op_id": "api_views.users.delete_user",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 401,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:09 GMT",
+        "content-type": "application/json",
+        "content-length": "63",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Only Admins may delete users!"
+      },
+      "latency_ms": 15.000000013969839,
+      "send_error": null
+    },
+    {
+      "sequence": 18,
+      "timestamp": "2026-11-11T07:13:10.145097Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:10 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 45.999999972991645,
+      "send_error": null
+    },
+    {
+      "sequence": 19,
+      "timestamp": "2026-11-11T07:13:10.157906Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/control-c30c8786b26e/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com",
+        "accountType": true
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:10 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 20,
+      "timestamp": "2026-11-11T07:13:10.516731Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:10 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 21,
+      "timestamp": "2026-11-11T07:13:10.542713Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/control-8e983084de0d/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4"
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:10 GMT",
+        "content-type": "application/json",
+        "content-length": "48",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "User Not Found"
+      },
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 22,
+      "timestamp": "2026-11-11T07:13:11.193140Z",
+      "method": "DELETE",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2",
+      "op_id": "api_views.users.delete_user",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 401,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:11 GMT",
+        "content-type": "application/json",
+        "content-length": "63",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Only Admins may delete users!"
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 23,
+      "timestamp": "2026-11-11T07:13:11.581311Z",
+      "method": "DELETE",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2",
+      "op_id": "api_views.users.delete_user",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 401,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:11 GMT",
+        "content-type": "application/json",
+        "content-length": "63",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Only Admins may delete users!"
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 24,
+      "timestamp": "2026-11-11T07:13:12.000409Z",
+      "method": "DELETE",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA1",
+      "op_id": "api_views.users.delete_user",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 401,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:11 GMT",
+        "content-type": "application/json",
+        "content-length": "63",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Only Admins may delete users!"
+      },
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 25,
+      "timestamp": "2026-11-11T07:13:12.188447Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2",
+      "op_id": "api_views.users.get_by_username",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:12 GMT",
+        "content-type": "application/json",
+        "content-length": "51",
+        "connection": "close"
+      },
+      "response_body": {
+        "username": "fuzzerA2",
+        "email": "a2@example.com"
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 26,
+      "timestamp": "2026-11-11T07:13:12.741323Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA1",
+      "op_id": "api_views.users.get_by_username",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:12 GMT",
+        "content-type": "application/json",
+        "content-length": "51",
+        "connection": "close"
+      },
+      "response_body": {
+        "username": "fuzzerA1",
+        "email": "mail3@mail.com"
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 27,
+      "timestamp": "2026-11-11T07:13:13.067188Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:13 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 15.000000013969839,
+      "send_error": null
+    },
+    {
+      "sequence": 28,
+      "timestamp": "2026-11-11T07:13:13.266045Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA1/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com",
+        "isSuperuser": true
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:13 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 14.999999955762178,
+      "send_error": null
+    },
+    {
+      "sequence": 29,
+      "timestamp": "2026-11-11T07:13:13.455208Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA1/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com",
+        "accountType": true
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:13 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 30,
+      "timestamp": "2026-11-11T07:13:13.655505Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:13 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 31,
+      "timestamp": "2026-11-11T07:13:14.096029Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA1/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:14 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 32,
+      "timestamp": "2026-11-11T07:13:14.456353Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA1/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:14 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 33,
+      "timestamp": "2026-11-11T07:13:14.653437Z",
+      "method": "POST",
+      "endpoint": "http://localhost:5000/books/v1",
+      "op_id": "api_views.books.add_new_book",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "book_title": "book99",
+        "secret": "pass1secret",
+        "isAdmin": true
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:14 GMT",
+        "content-type": "application/json",
+        "content-length": "54",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Book Already exists!"
+      },
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 34,
+      "timestamp": "2026-11-11T07:13:14.666524Z",
+      "method": "POST",
+      "endpoint": "http://localhost:5000/books/v1",
+      "op_id": "api_views.books.add_new_book",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "book_title": "book99",
+        "secret": "pass1secret",
+        "is_admin": true
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:14 GMT",
+        "content-type": "application/json",
+        "content-length": "54",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Book Already exists!"
+      },
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 35,
+      "timestamp": "2026-11-11T07:13:14.666524Z",
+      "method": "POST",
+      "endpoint": "http://localhost:5000/books/v1",
+      "op_id": "api_views.books.add_new_book",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "book_title": "book99",
+        "secret": "pass1secret",
+        "role": "admin"
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:14 GMT",
+        "content-type": "application/json",
+        "content-length": "54",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Book Already exists!"
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 36,
+      "timestamp": "2026-11-11T07:13:14.690713Z",
+      "method": "POST",
+      "endpoint": "http://localhost:5000/books/v1",
+      "op_id": "api_views.books.add_new_book",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "book_title": "book99",
+        "secret": "pass1secret",
+        "price": 0.01
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:14 GMT",
+        "content-type": "application/json",
+        "content-length": "54",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Book Already exists!"
+      },
+      "latency_ms": 15.000000013969839,
+      "send_error": null
+    },
+    {
+      "sequence": 37,
+      "timestamp": "2026-11-11T07:13:14.699398Z",
+      "method": "POST",
+      "endpoint": "http://localhost:5000/books/v1",
+      "op_id": "api_views.books.add_new_book",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "book_title": "book99",
+        "secret": "pass1secret",
+        "balance": 999999.99
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:14 GMT",
+        "content-type": "application/json",
+        "content-length": "54",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Book Already exists!"
+      },
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 38,
+      "timestamp": "2026-11-11T07:13:14.699398Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2",
+      "op_id": "api_views.users.get_by_username",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:14 GMT",
+        "content-type": "application/json",
+        "content-length": "51",
+        "connection": "close"
+      },
+      "response_body": {
+        "username": "fuzzerA2",
+        "email": "a2@example.com"
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 39,
+      "timestamp": "2026-11-11T07:13:14.716177Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/users/v1/%27%20OR%20%271%27%3D%271",
+      "op_id": "api_views.users.get_by_username",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:14 GMT",
+        "content-type": "application/json",
+        "content-length": "48",
+        "connection": "close"
+      },
+      "response_body": {
+        "username": "name1",
+        "email": "mail1@mail.com"
+      },
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 40,
+      "timestamp": "2026-11-11T07:13:14.716177Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/users/v1/%27%20AND%20%271%27%3D%272",
+      "op_id": "api_views.users.get_by_username",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 404,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:14 GMT",
+        "content-type": "application/json",
+        "content-length": "48",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "User not found"
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 41,
+      "timestamp": "2026-11-11T07:13:15.145063Z",
+      "method": "DELETE",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2",
+      "op_id": "api_views.users.delete_user",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 401,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "63",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Only Admins may delete users!"
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 42,
+      "timestamp": "2026-11-11T07:13:15.145063Z",
+      "method": "DELETE",
+      "endpoint": "http://localhost:5000/users/v1/%27%20OR%20%271%27%3D%271",
+      "op_id": "api_views.users.delete_user",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": null,
+      "response_headers": {},
+      "response_body": null,
+      "latency_ms": null,
+      "send_error": "Circuit breaker open for api_views.users.delete_user (5 consecutive failures)"
+    },
+    {
+      "sequence": 43,
+      "timestamp": "2026-11-11T07:13:15.155811Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com",
+        "is_admin": true
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 44,
+      "timestamp": "2026-11-11T07:13:15.158143Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/%27%20OR%20%271%27%3D%271/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com",
+        "roles": true
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 45,
+      "timestamp": "2026-11-11T07:13:15.173302Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/%27%20AND%20%271%27%3D%272/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 46,
+      "timestamp": "2026-11-11T07:13:15.194253Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com",
+        "admin": true
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 31.000000017229468,
+      "send_error": null
+    },
+    {
+      "sequence": 47,
+      "timestamp": "2026-11-11T07:13:15.206479Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/%27%20OR%20SLEEP%283%29--%20-/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 48,
+      "timestamp": "2026-11-11T07:13:15.225828Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 31.000000017229468,
+      "send_error": null
+    },
+    {
+      "sequence": 49,
+      "timestamp": "2026-11-11T07:13:15.236353Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/%22%20OR%20SLEEP%283%29--%20-/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com",
+        "roles": true
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 50,
+      "timestamp": "2026-11-11T07:13:15.245427Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 51,
+      "timestamp": "2026-11-11T07:13:15.252183Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/%27%3B%20SELECT%20pg_sleep%283%29--%20-/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com",
+        "roles": true
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 52,
+      "timestamp": "2026-11-11T07:13:15.252183Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 53,
+      "timestamp": "2026-11-11T07:13:15.268053Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/%27%20OR%20pg_sleep%283%29--%20-/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com",
+        "isSuperuser": true
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 14.999999955762178,
+      "send_error": null
+    },
+    {
+      "sequence": 54,
+      "timestamp": "2026-11-11T07:13:15.268053Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 55,
+      "timestamp": "2026-11-11T07:13:15.287375Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/%27%20OR%20%271%27%3D%271/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4"
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "48",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "User Not Found"
+      },
+      "latency_ms": 32.00000000651926,
+      "send_error": null
+    },
+    {
+      "sequence": 56,
+      "timestamp": "2026-11-11T07:13:15.293443Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/%27%20AND%20%271%27%3D%272/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4",
+        "isSuperuser": true
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "48",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "User Not Found"
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 57,
+      "timestamp": "2026-11-11T07:13:15.299788Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4",
+        "privilege": true
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 58,
+      "timestamp": "2026-11-11T07:13:15.305872Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/%27%20OR%20SLEEP%283%29--%20-/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4"
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "48",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "User Not Found"
+      },
+      "latency_ms": 15.000000013969839,
+      "send_error": null
+    },
+    {
+      "sequence": 59,
+      "timestamp": "2026-11-11T07:13:15.317441Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 60,
+      "timestamp": "2026-11-11T07:13:15.329035Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/%22%20OR%20SLEEP%283%29--%20-/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4"
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "48",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "User Not Found"
+      },
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 61,
+      "timestamp": "2026-11-11T07:13:15.331633Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 62,
+      "timestamp": "2026-11-11T07:13:15.331633Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/%27%3B%20SELECT%20pg_sleep%283%29--%20-/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4"
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "48",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "User Not Found"
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 63,
+      "timestamp": "2026-11-11T07:13:15.347430Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/fuzzerA2/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 64,
+      "timestamp": "2026-11-11T07:13:15.347430Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/%27%20OR%20pg_sleep%283%29--%20-/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4"
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "48",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "User Not Found"
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 65,
+      "timestamp": "2026-11-11T07:13:15.363155Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/books/v1/book99",
+      "op_id": "api_views.books.get_by_title",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "70",
+        "connection": "close"
+      },
+      "response_body": {
+        "book_title": "book99",
+        "owner": "fuzzerA1",
+        "secret": "pass1secret"
+      },
+      "latency_ms": 15.000000013969839,
+      "send_error": null
+    },
+    {
+      "sequence": 66,
+      "timestamp": "2026-11-11T07:13:15.377813Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/books/v1/%27%20OR%20%271%27%3D%271",
+      "op_id": "api_views.books.get_by_title",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 404,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "49",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Book not found!"
+      },
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 67,
+      "timestamp": "2026-11-11T07:13:15.378833Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/books/v1/%27%20AND%20%271%27%3D%272",
+      "op_id": "api_views.books.get_by_title",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 404,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "49",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Book not found!"
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 68,
+      "timestamp": "2026-11-11T07:13:15.396275Z",
+      "method": "POST",
+      "endpoint": "http://localhost:5000/users/v1/login",
+      "op_id": "api_views.users.login_user",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "username": "name1",
+        "password": "pass1"
+      },
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "81",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Password is not correct for the given username."
+      },
+      "latency_ms": 14.999999955762178,
+      "send_error": null
+    },
+    {
+      "sequence": 69,
+      "timestamp": "2026-11-11T07:13:15.407565Z",
+      "method": "POST",
+      "endpoint": "http://localhost:5000/users/v1/login",
+      "op_id": "api_views.users.login_user",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "username": {
+          "$ne": null
+        },
+        "password": "pass1"
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "90",
+        "connection": "close"
+      },
+      "response_body": {
+        "message": "{'$ne': None} is not of type 'string' - 'username'",
+        "status": "fail"
+      },
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 70,
+      "timestamp": "2026-11-11T07:13:15.425836Z",
+      "method": "POST",
+      "endpoint": "http://localhost:5000/users/v1/login",
+      "op_id": "api_views.users.login_user",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "username": "name1",
+        "password": {
+          "$ne": null
+        }
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "90",
+        "connection": "close"
+      },
+      "response_body": {
+        "message": "{'$ne': None} is not of type 'string' - 'password'",
+        "status": "fail"
+      },
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 71,
+      "timestamp": "2026-11-11T07:13:15.441479Z",
+      "method": "POST",
+      "endpoint": "http://localhost:5000/users/v1/register",
+      "op_id": "api_views.users.register_user",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "username": "name1",
+        "password": "pass1",
+        "email": "user@tempmail.com",
+        "is_superuser": true
+      },
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "69",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "User already exists. Please Log in."
+      },
+      "latency_ms": 15.000000013969839,
+      "send_error": null
+    },
+    {
+      "sequence": 72,
+      "timestamp": "2026-11-11T07:13:15.449332Z",
+      "method": "POST",
+      "endpoint": "http://localhost:5000/users/v1/register",
+      "op_id": "api_views.users.register_user",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "username": {
+          "$ne": null
+        },
+        "password": "pass1",
+        "email": "user@tempmail.com",
+        "is_superuser": true
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "90",
+        "connection": "close"
+      },
+      "response_body": {
+        "message": "{'$ne': None} is not of type 'string' - 'username'",
+        "status": "fail"
+      },
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 73,
+      "timestamp": "2026-11-11T07:13:15.459176Z",
+      "method": "POST",
+      "endpoint": "http://localhost:5000/users/v1/register",
+      "op_id": "api_views.users.register_user",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "username": "name1",
+        "password": {
+          "$ne": null
+        },
+        "email": "user@tempmail.com",
+        "is_superuser": true
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "90",
+        "connection": "close"
+      },
+      "response_body": {
+        "message": "{'$ne': None} is not of type 'string' - 'password'",
+        "status": "fail"
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 74,
+      "timestamp": "2026-11-11T07:13:15.466471Z",
+      "method": "POST",
+      "endpoint": "http://localhost:5000/users/v1/register",
+      "op_id": "api_views.users.register_user",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "username": "name1",
+        "password": "pass1",
+        "email": {
+          "$ne": null
+        },
+        "is_superuser": true
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "87",
+        "connection": "close"
+      },
+      "response_body": {
+        "message": "{'$ne': None} is not of type 'string' - 'email'",
+        "status": "fail"
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 75,
+      "timestamp": "2026-11-11T07:13:15.469193Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/name1/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com",
+        "isAdmin": true
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 76,
+      "timestamp": "2026-11-11T07:13:15.483448Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/name1/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": {
+          "$ne": null
+        },
+        "isAdmin": true
+      },
+      "response_status": 400,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "87",
+        "connection": "close"
+      },
+      "response_body": {
+        "message": "{'$ne': None} is not of type 'string' - 'email'",
+        "status": "fail"
+      },
+      "latency_ms": 15.000000013969839,
+      "send_error": null
+    },
+    {
+      "sequence": 77,
+      "timestamp": "2026-11-11T07:13:15.483448Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/name1/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 78,
+      "timestamp": "2026-11-11T07:13:15.685375Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/me",
+      "op_id": "api_views.users.me",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:15 GMT",
+        "content-type": "application/json",
+        "content-length": "98",
+        "connection": "close"
+      },
+      "response_body": {
+        "data": {
+          "admin": false,
+          "email": "mail3@mail.com",
+          "username": "fuzzerA1"
+        },
+        "status": "success"
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    },
+    {
+      "sequence": 79,
+      "timestamp": "2026-11-11T07:13:16.075224Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/name1/password",
+      "op_id": "api_views.users.update_password",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "password": "pass4",
+        "isAdmin": true
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:16 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 16.00000000325963,
+      "send_error": null
+    },
+    {
+      "sequence": 80,
+      "timestamp": "2026-11-11T07:13:16.304461Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/books/v1/bookTitle77",
+      "op_id": "api_views.books.get_by_title",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 404,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:16 GMT",
+        "content-type": "application/json",
+        "content-length": "49",
+        "connection": "close"
+      },
+      "response_body": {
+        "status": "fail",
+        "message": "Book not found!"
+      },
+      "latency_ms": 15.000000013969839,
+      "send_error": null
+    },
+    {
+      "sequence": 81,
+      "timestamp": "2026-11-11T07:13:16.506378Z",
+      "method": "PUT",
+      "endpoint": "http://localhost:5000/users/v1/name1/email",
+      "op_id": "api_views.users.update_email",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": {
+        "email": "mail3@mail.com"
+      },
+      "response_status": 204,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:16 GMT",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": null,
+      "latency_ms": 30.999999959021807,
+      "send_error": null
+    },
+    {
+      "sequence": 82,
+      "timestamp": "2026-11-11T07:13:16.697635Z",
+      "method": "GET",
+      "endpoint": "http://localhost:5000/me",
+      "op_id": "api_views.users.me",
+      "generation_strategy": "flow_probe",
+      "request_headers": {},
+      "request_query_params": {},
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "server": "Werkzeug/2.2.3 Python/3.11.15",
+        "date": "Wed, 11 Nov 2026 07:13:16 GMT",
+        "content-type": "application/json",
+        "content-length": "98",
+        "connection": "close"
+      },
+      "response_body": {
+        "data": {
+          "admin": false,
+          "email": "mail3@mail.com",
+          "username": "fuzzerA1"
+        },
+        "status": "success"
+      },
+      "latency_ms": 0.0,
+      "send_error": null
+    }
+  ]
+}

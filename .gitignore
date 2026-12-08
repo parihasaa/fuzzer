@@ -1,11 +1,31 @@
+
+# Python virtual environments
 venv/
 runn/
 .venv/
+env/
 
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
 
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Neo4j generated logs
 Neo4j-*.txt
 
-__pycache__/
-*.pyc
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
 
-.env
+# Temporary files
+*.log
+*.tmp
+
+

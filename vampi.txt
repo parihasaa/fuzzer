@@ -1,0 +1,159 @@
+.\venv\Scripts\Activate.ps1  
+
+# 1. Start existing VAmPI container
+docker start vampi
+
+# 2. Set base URL
+$base = "http://localhost:5000"
+
+# 3. Wait for API to become available
+Write-Host "Waiting for VAmPI..."
+
+$ready = $false
+
+for ($i = 1; $i -le 15; $i++) {
+    try {
+        $response = Invoke-RestMethod -Uri "$base/" -Method Get -TimeoutSec 3
+        $ready = $true
+        break
+    }
+    catch {
+        Start-Sleep -Seconds 2
+    }
+}
+
+if (-not $ready) {
+    Write-Host "VAmPI is not responding. Check: docker logs vampi"
+    return
+}
+
+Write-Host "VAmPI is running!"
+
+# 4. Verify both users exist
+Invoke-RestMethod -Uri "$base/users/v1" -Method Get
+
+# 5. Verify User A login
+$login1 = @{
+    username = "fuzzerA1"
+    password = "pass4"
+} | ConvertTo-Json
+
+$r1 = Invoke-RestMethod -Method Post `
+    -Uri "$base/users/v1/login" `
+    -ContentType "application/json" `
+    -Body $login1
+
+# 6. Verify User B login
+$login2 = @{
+    username = "fuzzerA2"
+    password = "pass4"
+} | ConvertTo-Json
+
+$r2 = Invoke-RestMethod -Method Post `
+    -Uri "$base/users/v1/login" `
+    -ContentType "application/json" `
+    -Body $login2
+
+Write-Host "User A authenticated: $([bool]$r1.auth_token)"
+Write-Host "User B authenticated: $([bool]$r2.auth_token)"
+
+Write-Host "VAmPI setup complete!"
+
+
+
+python -m fuzzer.main run --spec data\specs\vampi-openapi3.yml --config config\vampi.yaml
+
+
+####################################################################
+####################################################################
+###create new users 
+
+docker start vampi
+
+$base = "http://localhost:5000"
+
+Invoke-RestMethod -Uri "$base/" -Method Get
+
+docker ps  -a
+
+##if old running 
+docker stop vampi
+docker rm vampi
+
+docker run -d `
+    --name vampi `
+    -p 5000:5000 `
+    erev0s/vampi:latest
+
+
+
+############initiate db 
+$base = "http://localhost:5000"
+
+Invoke-RestMethod -Uri "$base/createdb" -Method Get
+
+
+##########user 
+$base = "http://localhost:5000"
+
+# User A
+$u1 = @{
+    username = "fuzzerA1"
+    password = "pass4"
+    email    = "a1@example.com"
+} | ConvertTo-Json
+
+# User B
+$u2 = @{
+    username = "fuzzerA2"
+    password = "pass4"
+    email    = "a2@example.com"
+} | ConvertTo-Json
+
+# Register User A
+Invoke-RestMethod -Method Post `
+    -Uri "$base/users/v1/register" `
+    -ContentType "application/json" `
+    -Body $u1
+
+# Register User B
+Invoke-RestMethod -Method Post `
+    -Uri "$base/users/v1/register" `
+    -ContentType "application/json" `
+    -Body $u2
+
+
+############get auth auth_token
+$base = "http://localhost:5000"
+
+# User A
+$r1 = Invoke-RestMethod -Method Post `
+    -Uri "$base/users/v1/login" `
+    -ContentType "application/json" `
+    -Body (@{
+        username = "fuzzerA1"
+        password = "pass4"
+    } | ConvertTo-Json)
+
+# User B
+$r2 = Invoke-RestMethod -Method Post `
+    -Uri "$base/users/v1/login" `
+    -ContentType "application/json" `
+    -Body (@{
+        username = "fuzzerA2"
+        password = "pass4"
+    } | ConvertTo-Json)
+
+$t1 = $r1.auth_token
+$t2 = $r2.auth_token
+
+Write-Host "User A authenticated: $([bool]$t1)"
+Write-Host "User B authenticated: $([bool]$t2)"
+
+
+
+Invoke-RestMethod -Uri "$base/me" `
+    -Headers @{ Authorization = "Bearer $t1" }
+
+Invoke-RestMethod -Uri "$base/me" `
+    -Headers @{ Authorization = "Bearer $t2" }

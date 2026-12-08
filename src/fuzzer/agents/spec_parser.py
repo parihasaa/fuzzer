@@ -115,9 +115,14 @@ def _schema_dict_to_model(raw: dict[str, Any] | None, name: str | None = None) -
         else:
             schema_type = "object"
 
+    merged_props = dict(raw.get("properties") or {})
+    for sub in raw.get("allOf") or []:
+        if isinstance(sub, dict) and "properties" in sub:
+            merged_props.update(sub["properties"])
+
     properties = {
         prop_name: _schema_dict_to_model(prop_schema, name=prop_name)
-        for prop_name, prop_schema in (raw.get("properties") or {}).items()
+        for prop_name, prop_schema in merged_props.items()
     }
 
     items_raw = raw.get("items")

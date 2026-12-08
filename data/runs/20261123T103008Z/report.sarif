@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "fuzzer",
+          "version": "0.1.0"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on api_views.users.debug: {\"exposed_fields\": [\"password\", \"password\", \"password\", \"password\", \"password\", \"password\", \"password\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:5000/users/v1/_debug"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on api_views.books.get_by_title: {\"violations\": [{\"path\": \"$\", \"expected_type\": \"array\", \"actual_type\": \"object\", \"kind\": \"type_mismatch\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:5000/books/v1/book99"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on api_views.books.get_by_title: {\"exposed_fields\": [\"secret\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:5000/books/v1/book99"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "differential_validation_gap",
+          "level": "error",
+          "message": {
+            "text": "differential_validation_gap on api_views.users.update_email: {\"artifact_kind\": \"id\", \"field\": \"username\", \"producer_op\": \"api_views.users.get_all_users\", \"note\": \"A control value of the same shape as a real artifact was ALSO accepted (2xx) -- this field is not actually validated against the real artifact's value.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:5000/users/v1/control-f9542f71fce2/email"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sql_injection",
+          "level": "error",
+          "message": {
+            "text": "sql_injection on api_views.users.get_by_username: {\"param\": \"username\", \"baseline_status\": 200, \"true_payload_status\": 200, \"false_payload_status\": 404, \"note\": \"An always-true condition was treated as a successful lookup (matching the real baseline's response shape) while an always-false condition was treated as not-found -- neither payload is a real value, so the injected boolean logic must be executing in a server-side query.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:5000/users/v1/%27%20OR%20%271%27%3D%271"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "jwt_weakness",
+          "level": "error",
+          "message": {
+            "text": "jwt_weakness on api_views.users.me: {\"technique\": \"alg_none\", \"note\": \"A forged JWT (alg_none) was accepted as valid by a protected endpoint.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:5000/me"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

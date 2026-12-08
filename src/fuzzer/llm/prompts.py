@@ -90,6 +90,16 @@ Respond in strict JSON:
 {"explanation": "<1-3 sentence plain-language explanation referencing ONLY the findings listed above>"}
 """
 
+ORACLE_ANALYSIS_PROMPT = """Analyze whether the following API response indicates a bug.
+Request: {{ request_summary }}
+Response (status={{ status }}):
+{{ response_body_preview }}
+
+Consider: schema mismatch, information disclosure (stack traces, internal paths), inconsistent state, unexpected auth behavior.
+Respond in strict JSON:
+{"is_bug": true|false, "bug_type": "<category>", "severity": "info|low|medium|high|critical", "reason": "<short>"}
+"""
+
 DOM_NAVIGATION_PROMPT = """
 You are helping a fuzzer log into a website. Given this HTML snippet, identify the CSS selectors for the username field, password field, and submit button.
 HTML (truncated):

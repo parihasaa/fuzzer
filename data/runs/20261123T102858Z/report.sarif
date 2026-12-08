@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "fuzzer",
+          "version": "0.1.0"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on get_dashboard: {\"violations\": [{\"path\": \"$.video_name\", \"expected_type\": \"object\", \"actual_type\": \"null\", \"kind\": \"unexpected_null_for_structured_type\"}, {\"path\": \"$.video_url\", \"expected_type\": \"object\", \"actual_type\": \"null\", \"kind\": \"unexpected_null_for_structured_type\"}, {\"path\": \"$.picture_url\", \"expected_type\": \"object\", \"actual_type\": \"null\", \"kind\": \"unexpected_null_for_structured_type\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/identity/api/v2/user/dashboard"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on upload_profile_video: {\"violations\": [{\"path\": \"$\", \"expected_type\": \"object\", \"actual_type\": \"string\", \"kind\": \"type_mismatch\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/identity/api/v2/user/videos"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on check_otp_v3: {\"violations\": [{\"path\": \"$\", \"expected_type\": \"object\", \"actual_type\": \"string\", \"kind\": \"type_mismatch\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/identity/api/auth/v3/check-otp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on check_otp_v2: {\"violations\": [{\"path\": \"$\", \"expected_type\": \"object\", \"actual_type\": \"string\", \"kind\": \"type_mismatch\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/identity/api/auth/v2/check-otp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on update_profile_pic: {\"violations\": [{\"path\": \"$\", \"expected_type\": \"object\", \"actual_type\": \"string\", \"kind\": \"type_mismatch\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/identity/api/v2/user/pictures"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "jwt_weakness",
+          "level": "error",
+          "message": {
+            "text": "jwt_weakness on get_vehicles: {\"technique\": \"alg_none\", \"note\": \"A forged JWT (alg_none) was accepted as valid by a protected endpoint.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/identity/api/v2/vehicle/vehicles"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "user_enumeration",
+          "level": "warning",
+          "message": {
+            "text": "user_enumeration on forgot_password: {\"known_status\": 200, \"unknown_status\": 404, \"note\": \"status code alone reveals whether the account exists\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/identity/api/auth/forget-password"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "otp_weak_rate_limiting",
+          "level": "error",
+          "message": {
+            "text": "otp_weak_rate_limiting on check_otp_v3: {\"attempts\": 3, \"statuses\": [500], \"note\": \"3 consecutive wrong OTP/reset-code guesses in a row all got the same non-429 response -- no visible lockout/rate-limiting in this short burst. Lead only: a real brute-force would need far more attempts than this budget allows to prove the full keyspace is reachable.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/identity/api/auth/v3/check-otp"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

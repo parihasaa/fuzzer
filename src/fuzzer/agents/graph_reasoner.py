@@ -207,7 +207,15 @@ class GraphReasonerAgent(BaseAgent):
             reconstructed placeholders) suitable for scoring.
         """
         if state.dependency_edges:
-            return [e for e in state.dependency_edges if e.confidence < 1.0]
+            from fuzzer.models import EdgeType
+
+            # A Beta posterior never reaches exactly 1.0, so "confidence <
+            # 1.0" alone would keep already-verified edges looking
+            # uncertain forever. Treat live-verified edge types as done.
+            verified = (EdgeType.RUNTIME_CONFIRMED, EdgeType.RUNTIME_DISCOVERED)
+            return [
+                e for e in state.dependency_edges if e.confidence < 1.0 and e.edge_type not in verified
+            ]
 
         from fuzzer.models import EdgeType
 

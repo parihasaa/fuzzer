@@ -1,0 +1,86 @@
+REQUIRED TOOLS AND SOFTWARE
+============================================================
+Dependency-Guided REST API Fuzzer -- Project Requirements List
+============================================================
+
+This list covers everything needed to (1) run the fuzzer itself, and
+(2) stand up the two test targets used throughout this project, VAmPI
+and crAPI, on a Windows machine using Command Prompt / PowerShell.
+
+
+1. CORE REQUIREMENTS (always needed)
+------------------------------------------------------------
+- Python 3.11 (the project was built and tested on 3.11; a virtual
+  environment is required -- see fuzzer\venv\ in the project folder)
+- pip (comes with Python)
+- Git (to clone this project and the two target repositories)
+- A text editor (VS Code, Notepad++, or similar) to edit .env and
+  config\*.yaml files
+
+Python packages (installed automatically via `pip install -e .` or
+`pip install -r requirements.txt` from the project root):
+- click, structlog, rich              (CLI and logging)
+- httpx, anyio, tenacity               (HTTP client, retries)
+- pydantic, pydantic-settings          (data models, config)
+- pyyaml, python-dotenv                (config files, .env)
+- langgraph                            (pipeline orchestration)
+- sentence-transformers                (semantic parameter matching)
+- Optional: neo4j, qdrant-client       (graph/vector persistence --
+  the fuzzer runs correctly without either; failures to connect are
+  logged as warnings, not errors)
+- Optional: groq                       (LLM-assisted semantic
+  verification and value generation -- the fuzzer runs correctly
+  without a Groq API key, with that one analysis pass skipped)
+
+
+2. TO TEST AGAINST VAmPI (small, intentionally vulnerable API)
+------------------------------------------------------------
+- Docker Desktop (recommended -- one command: `docker run -d -p
+  5000:5000 erev0s/vampi`)
+  -- OR, to run from source instead of Docker:
+     - Python 3.x (a SEPARATE environment from the fuzzer's own venv
+       is recommended, to avoid dependency conflicts)
+     - `pip install -r requirements.txt` inside VAmPI's own cloned
+       repo
+- PowerShell's `Invoke-RestMethod` (built into Windows) or `curl`, to
+  register users and fetch tokens by hand during setup
+- VAmPI's own OpenAPI spec file (downloaded once, see SETUP_GUIDE.md)
+
+
+3. TO TEST AGAINST crAPI (large, intentionally vulnerable API)
+------------------------------------------------------------
+- Docker Desktop (REQUIRED -- crAPI is a multi-container application:
+  identity service, community service, workshop service, a chatbot
+  service, Postgres, MongoDB, a web front end, and MailHog for catching
+  outgoing emails)
+- At least 4 GB of free RAM for Docker to allocate (check with
+  `systeminfo | findstr /C:"Available Physical Memory"` before
+  starting; crAPI is noticeably heavier than VAmPI)
+- `docker compose` (bundled with Docker Desktop)
+- A web browser, to open crAPI's own UI (http://localhost:8888) and
+  MailHog's inbox (http://localhost:8025) during account setup
+
+
+4. TO TEST AGAINST THE SPOTIFY WEB API (optional, real-world target)
+------------------------------------------------------------
+- A Spotify account for the app owner, with an ACTIVE PREMIUM
+  SUBSCRIPTION (required by Spotify's own Developer platform policy
+  for any app in "Development Mode" -- this is a Spotify account
+  requirement, not something this project can work around)
+- A registered app in the Spotify Developer Dashboard
+  (https://developer.spotify.com/dashboard), to obtain a Client ID
+  and Client Secret
+- (Optional, for user-scoped endpoints only) A second, throwaway
+  Spotify account, for testing cross-account authorization (BOLA)
+
+
+5. OPTIONAL / NICE TO HAVE
+------------------------------------------------------------
+- A Neo4j AuraDB free-tier instance (graph visualization/persistence)
+- A Qdrant Cloud free-tier instance (vector embedding persistence)
+- A Groq API key (https://console.groq.com) -- free tier available;
+  used only for the semantic-similarity analysis's borderline-match
+  verification and, optionally, LLM-guided value generation
+- pytest and pyflakes, if you want to run the project's own test
+  suite (`python -m pytest tests\test_patches.py -q`) or re-check the
+  code for syntax/style issues after an edit

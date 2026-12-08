@@ -1,0 +1,127 @@
+.\venv\Scripts\Activate.ps1  
+
+docker start crapi-web crapi-workshop crapi-chatbot crapi-community crapi-identity postgresdb mongodb mailhog api.mypremiumdealership.com chromadb
+
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> $base = "http://localhost:8888"
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> 
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> # Create User A
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> $userA = @{
+>>     email    = "fuzzerA@example.com"
+>>     name     = "Fuzzer A"
+>>     number   = "9876543210"
+>>     password = "Test@12345"
+>> } | ConvertTo-Json
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> 
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> Invoke-RestMethod -Method Post `
+>>     -Uri "$base/identity/api/auth/signup" `
+>>     -ContentType "application/json" `
+>>     -Body $userA
+
+message                                     status
+-------                                     ------
+User registered successfully! Please Login.    200
+
+
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> 
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> # Create User B
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> $userB = @{
+>>     email    = "fuzzerB@example.com"
+>>     name     = "Fuzzer B"
+>>     number   = "9876543211"
+>>     password = "Test@12345"
+>> } | ConvertTo-Json
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> 
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> Invoke-RestMethod -Method Post `
+>>     -Uri "$base/identity/api/auth/signup" `
+>>     -ContentType "application/json" `
+>>     -Body $userB
+
+message                                     status
+-------                                     ------
+User registered successfully! Please Login.    200
+
+
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> 
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> # Login User A
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> $loginA = @{
+>>     email    = "fuzzerA@example.com"
+>>     password = "Test@12345"
+>> } | ConvertTo-Json
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> 
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> $tokenA = (Invoke-RestMethod -Method Post `
+     -Uri "$base/identity/api/auth/login" `
+     -ContentType "application/json" `
+     -Body $loginA).token
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> 
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> # Login User B
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> $loginB = @{
+     email    = "fuzzerB@example.com"
+     password = "Test@12345"
+ } | ConvertTo-Json
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> 
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> $tokenB = (Invoke-RestMethod -Method Post `
+>>     -Uri "$base/identity/api/auth/login" `
+>>     -ContentType "application/json" `
+>>     -Body $loginB).token
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> 
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> Write-Host "User A token acquired: $($tokenA.Length -gt 0)"
+User A token acquired: True
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> Write-Host "User B token acquired: $($tokenB.Length -gt 0)"
+User B token acquired: True
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> $headers = @{
+>>     Authorization = "Bearer $tokenA"
+>> }
+PS C:\Users\parih\OneDrive\Desktop\fuzzer>
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> Invoke-RestMethod `
+>>     -Uri "$base/identity/api/v2/user/dashboard" `
+>>     -Headers $headers
+
+
+id               : 8
+name             : Fuzzer A
+email            : fuzzerA@example.com
+number           : 9876543210
+picture_url      :
+video_url        :
+video_name       :
+available_credit : 100.0
+video_id         : 0
+role             : ROLE_USER
+
+
+
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> Copy-Item config\vampi.yaml config\crapi.yaml
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> $base = "http://localhost:8888"
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> 
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> $body = @{
+>>     email = "fuzzerA@example.com"
+>>     password = "Test@12345"
+>> } | ConvertTo-Json
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> 
+PS C:\Users\parih\OneDrive\Desktop\fuzzer> try {
+>>     Invoke-RestMethod `
+>>         -Method POST `
+>>         -Uri "$base/identity/api/auth/login" `
+>>         -ContentType "application/json" `
+>>         -Body $body
+>> }
+>> catch {
+>>     Write-Host "HTTP Error:" $_.Exception.Message
+>>
+>>     if ($_.Exception.Response) {
+>>         $reader = New-Object System.IO.StreamReader(
+>>             $_.Exception.Response.GetResponseStream()
+>>         )
+>>         Write-Host "Response body:"
+>>         $reader.ReadToEnd()
+>>     }
+>> }
+
+token
+-----
+eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJmdXp6ZXJBQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0MTY1Njc4LCJleHAiOjE3OTQ3NzA0NzgsInJvbGUiOiJ1c2VyIn0.PvUvKzt5TQ23eVjics0ZVZtOr6ZnhOu1hEc... 
+
+
+
+
+

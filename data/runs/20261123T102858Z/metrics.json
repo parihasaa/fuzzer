@@ -1,0 +1,29 @@
+{
+  "requests_sent": 82,
+  "bugs_found": 8,
+  "bugs_by_severity": {
+    "medium": 6,
+    "critical": 1,
+    "high": 1
+  },
+  "bugs_by_confirmation_tier": {
+    "confirmed": 6,
+    "strong_candidate": 2
+  },
+  "graph": {
+    "num_nodes": 44,
+    "num_edges": 40,
+    "edges_by_type": {
+      "static_schema": 14,
+      "semantic": 20,
+      "path_hierarchy": 6
+    },
+    "coverage_pct": 13.636363636363635,
+    "attempted_coverage_pct": 95.45454545454545,
+    "success_coverage_pct": 13.636363636363635,
+    "status_diversity_score": 1.0,
+    "edge_verification_pct": 0.0,
+    "chain_coverage_pct": 0.0,
+    "unverified_edges_remaining": 40
+  }
+}

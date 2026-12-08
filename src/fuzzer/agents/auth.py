@@ -113,6 +113,35 @@ class AuthAgent(BaseAgent):
         """
         super().__init__(settings)
         self.session_cache = SessionCache()
+        # The scheme/mode actually in force, remembered so a 401 can be
+        # answered by re-acquiring the *same kind* of credential (the old
+        # code looked this up under a cache key nothing ever wrote, so
+        # every refresh silently degraded to AuthScheme.NONE).
+        self._active_scheme: AuthScheme = AuthScheme.NONE
+        self._active_mode: str = "auto"
+        self.current_context: Optional[AuthContext] = None
+        # Consecutive PROACTIVE refresh failures (ensure_fresh), tracked
+        # separately from ExecutorAgent's own consecutive-401 counter: a
+        # login_endpoint setup with a short AUTH_LOGIN_ASSUMED_TTL_SECONDS
+        # (see _acquire_via_login_endpoint) calls ensure_fresh, and
+        # therefore re-logs in, before nearly every request by design. If
+        # the login endpoint starts rejecting those credentials for good
+        # (expired for real, or -- the case this was added for --
+        # genuinely changed by a reset_password/change_email request
+        # probed earlier in the same run), every remaining request in the
+        # run would otherwise retry and fail this same doomed login one
+        # request at a time, all the way to the end, with the run never
+        # stopping and `stopped_early` misreported as False. Once this
+        # crosses `_refresh_give_up_threshold`, `should_give_up()` reports
+        # true so the orchestrator can abort cleanly instead.
+        self._consecutive_refresh_failures: int = 0
+        self._refresh_give_up_threshold: int = int(
+            (getattr(self.settings, "agents", {}) or {}).get("auth", {}).get(
+                "proactive_refresh_give_up_after", 3
+            )
+            if self.settings
+            else 3
+        )
 
     async def run(self, state: FuzzerState) -> FuzzerState:
         """Detect the target's auth scheme and populate state.auth_context.
@@ -134,7 +163,10 @@ class AuthAgent(BaseAgent):
         if state.ir is None:
             raise AgentError("AuthAgent requires state.ir to be set by SpecParserAgent first")
 
-        scheme = _detect_scheme_from_ir(state.ir.security_schemes)
+        mode = os.environ.get("AUTH_MODE", "auto").strip().lower()
+        scheme = self._scheme_for_mode(mode, state.ir.security_schemes)
+        self._active_mode = mode
+        self._active_scheme = scheme
         supported = set(
             (getattr(self.settings, "agents", {}) or {}).get("auth", {}).get("supported_schemes", [])
         ) if self.settings else set()
@@ -149,8 +181,228 @@ class AuthAgent(BaseAgent):
 
         auth_context = await self.acquire_token(scheme)
         self.session_cache.set(scheme.value, auth_context)
+        self.current_context = auth_context
         state.auth_context = auth_context
         return state
+
+    # -- Mode selection and refresh ---------------------------------------
+
+    @staticmethod
+    def _scheme_for_mode(mode: str, security_schemes: dict[str, dict]) -> AuthScheme:
+        """Pick the AuthScheme to satisfy, honouring the AUTH_MODE override.
+
+        Args:
+            mode: Value of AUTH_MODE: "auto" (default; infer from the spec),
+                "client_credentials", "refresh_token" (a pre-obtained
+                refresh token, no browser), or "static_token" (a pre-
+                obtained access token, no refresh).
+            security_schemes: The IR's raw securitySchemes block.
+
+        Returns:
+            The AuthScheme to use. For "refresh_token" the enum value
+            OAUTH2_AUTH_CODE_PKCE is reused so ExecutorAgent attaches the
+            token as a bearer header exactly as before.
+
+        Raises:
+            AgentError: If mode is not recognised.
+        """
+        if mode == "auto":
+            return _detect_scheme_from_ir(security_schemes)
+        if mode == "client_credentials":
+            return AuthScheme.OAUTH2_CLIENT_CREDENTIALS
+        if mode == "refresh_token":
+            return AuthScheme.OAUTH2_AUTH_CODE_PKCE
+        if mode in ("static_token", "login_endpoint"):
+            return AuthScheme.BEARER
+        raise AgentError(
+            f"Unknown AUTH_MODE '{mode}' (expected auto, client_credentials, refresh_token, "
+            "static_token, login_endpoint)"
+        )
+
+    async def acquire_second_identity(self) -> Optional[AuthContext]:
+        """Acquire a SECOND set of credentials, for BOLA/IDOR probing.
+
+        Entirely separate from the run's main identity (acquire_token /
+        refresh_current): a resource created or owned under the primary
+        identity is later requested again using whatever this returns, to
+        check that the API refuses it. Reads AUTH2_* env vars, mirroring
+        AUTH_*:
+          AUTH2_MODE=client_credentials | refresh_token | static_token
+          AUTH2_CLIENT_ID / AUTH2_CLIENT_SECRET (falls back to AUTH_CLIENT_ID
+            / AUTH_CLIENT_SECRET if unset -- useful when both identities are
+            users of the same OAuth client)
+          AUTH2_TOKEN_URL (falls back to AUTH_TOKEN_URL)
+          AUTH2_REFRESH_TOKEN (for refresh_token mode -- a SEPARATE account's
+            refresh token; get one with scripts/spotify_get_refresh_token.py
+            logged in as a second throwaway user)
+          AUTH2_STATIC_TOKEN (for static_token mode)
+
+        Returns:
+            The second identity's AuthContext, or None if AUTH2_MODE isn't
+            set at all (the orchestrator then skips BOLA probing entirely
+            rather than treating a config problem as "no vulnerabilities
+            found").
+
+        Raises:
+            AgentError: If AUTH2_MODE is set but the fields that mode needs
+                are missing, or the mode name isn't recognised.
+        """
+        mode = os.environ.get("AUTH2_MODE", "").strip().lower()
+        if not mode:
+            return None
+
+        if mode == "static_token":
+            token = os.environ.get("AUTH2_STATIC_TOKEN", "").strip()
+            if not token:
+                raise AgentError("AUTH2_STATIC_TOKEN is required when AUTH2_MODE=static_token")
+            return AuthContext(scheme=AuthScheme.BEARER, token=token)
+
+        if mode == "login_endpoint":
+            # Mirrors _acquire_via_login_endpoint, with AUTH2_* in place of
+            # AUTH_* (falling back to the shared AUTH_LOGIN_URL/field-name
+            # settings, since those rarely differ between two identities on
+            # the SAME API -- only the credentials usually do).
+            url = os.environ.get("AUTH2_LOGIN_URL") or os.environ.get("AUTH_LOGIN_URL", "")
+            username = os.environ.get("AUTH2_USERNAME", "")
+            password = os.environ.get("AUTH2_PASSWORD", "")
+            if not url or not username or not password:
+                raise AgentError(
+                    "AUTH2_LOGIN_URL (or AUTH_LOGIN_URL), AUTH2_USERNAME and AUTH2_PASSWORD are "
+                    "required when AUTH2_MODE=login_endpoint"
+                )
+            username_field = os.environ.get("AUTH2_LOGIN_USERNAME_FIELD") or os.environ.get(
+                "AUTH_LOGIN_USERNAME_FIELD", "username"
+            )
+            password_field = os.environ.get("AUTH2_LOGIN_PASSWORD_FIELD") or os.environ.get(
+                "AUTH_LOGIN_PASSWORD_FIELD", "password"
+            )
+            token_field = os.environ.get("AUTH2_LOGIN_TOKEN_FIELD") or os.environ.get(
+                "AUTH_LOGIN_TOKEN_FIELD", "auth_token"
+            )
+            try:
+                async with httpx.AsyncClient(timeout=30.0) as client:
+                    response = await client.post(
+                        url, json={username_field: username, password_field: password}
+                    )
+                    response.raise_for_status()
+                    data = response.json()
+            except httpx.HTTPError as exc:
+                raise AgentError(f"Second-identity login endpoint {url} failed: {exc}") from exc
+            node: Any = data
+            for part in token_field.split("."):
+                if not isinstance(node, dict) or part not in node:
+                    raise AgentError(f"Second-identity login response had no field '{token_field}'")
+                node = node[part]
+            if not isinstance(node, str):
+                raise AgentError(f"Second-identity login response field '{token_field}' was not a string")
+            # No expiry tracking here (BOLA probing is a one-shot pass near
+            # the end of the run, not something that needs proactive
+            # refresh) -- if the second identity's token has also expired
+            # by then, the probes will cleanly 401 rather than silently
+            # succeeding, so a short-lived token fails safe either way.
+            return AuthContext(scheme=AuthScheme.BEARER, token=node)
+
+        token_url = os.environ.get("AUTH2_TOKEN_URL") or os.environ.get("AUTH_TOKEN_URL")
+        client_id = os.environ.get("AUTH2_CLIENT_ID") or os.environ.get("AUTH_CLIENT_ID")
+        client_secret = os.environ.get("AUTH2_CLIENT_SECRET") or os.environ.get("AUTH_CLIENT_SECRET")
+
+        if mode == "client_credentials":
+            if not token_url or not client_id or not client_secret:
+                raise AgentError(
+                    "AUTH2_TOKEN_URL, AUTH2_CLIENT_ID and AUTH2_CLIENT_SECRET (or their AUTH_* "
+                    "fallbacks) are required when AUTH2_MODE=client_credentials"
+                )
+            payload = await self._post_token_endpoint(
+                token_url, {"grant_type": "client_credentials"}, basic_auth=(client_id, client_secret)
+            )
+            return self._auth_context_from_token_payload(AuthScheme.OAUTH2_CLIENT_CREDENTIALS, payload)
+
+        if mode == "refresh_token":
+            refresh_token = os.environ.get("AUTH2_REFRESH_TOKEN", "").strip()
+            if not token_url or not client_id or not refresh_token:
+                raise AgentError(
+                    "AUTH2_TOKEN_URL, AUTH2_CLIENT_ID and AUTH2_REFRESH_TOKEN are required when "
+                    "AUTH2_MODE=refresh_token"
+                )
+            form = {"grant_type": "refresh_token", "refresh_token": refresh_token}
+            basic_auth: Optional[tuple[str, str]] = None
+            if client_secret:
+                basic_auth = (client_id, client_secret)
+            else:
+                form["client_id"] = client_id
+            payload = await self._post_token_endpoint(token_url, form, basic_auth=basic_auth)
+            return self._auth_context_from_token_payload(AuthScheme.OAUTH2_AUTH_CODE_PKCE, payload)
+
+        raise AgentError(
+            f"Unknown AUTH2_MODE '{mode}' (expected client_credentials, refresh_token, static_token)"
+        )
+
+    async def refresh_current(self) -> AuthContext:
+        """Re-acquire credentials of the kind already in use.
+
+        Wired to ExecutorAgent as its 401 callback. For a refresh-token
+        setup this exchanges the refresh token (adopting a rotated one if
+        the server returns it); for client credentials it simply requests
+        a new token.
+
+        Returns:
+            The fresh AuthContext (also stored as `current_context`).
+
+        Raises:
+            AgentError: If the refresh itself fails.
+        """
+        ctx = await self.acquire_token(self._active_scheme)
+        self.session_cache.set(self._active_scheme.value, ctx)
+        self.current_context = ctx
+        return ctx
+
+    async def ensure_fresh(self, state: FuzzerState) -> None:
+        """Make sure state.auth_context is usable before the next request.
+
+        Adopts a newer context produced by a 401-triggered refresh, and
+        proactively refreshes when the token is within the configured
+        margin of expiring. Failures are logged, not raised, so a flaky
+        token endpoint cannot crash a long run (the executor's 401 handling
+        remains as a second line of defence).
+
+        Args:
+            state: The shared FuzzerState; `auth_context` is updated in
+                place.
+        """
+        if self.current_context is not None and self.current_context is not state.auth_context:
+            state.auth_context = self.current_context
+        ctx = state.auth_context
+        if ctx is None or ctx.scheme is AuthScheme.NONE or ctx.expires_at is None:
+            return
+        if self._is_expiring_soon(ctx):
+            try:
+                state.auth_context = await self.refresh_current()
+                self.logger.info("auth_token_refreshed_proactively")
+                self._consecutive_refresh_failures = 0
+            except Exception as exc:  # noqa: BLE001 - never crash the run on refresh
+                self._consecutive_refresh_failures += 1
+                self.logger.warning(
+                    "auth_proactive_refresh_failed",
+                    error=str(exc),
+                    consecutive_failures=self._consecutive_refresh_failures,
+                )
+
+    def should_give_up(self) -> bool:
+        """Has proactive refresh failed enough consecutive times that
+        further requests this run are certain to fail too?
+
+        Intended to be checked by the orchestrator right after
+        `ensure_fresh`, so a permanently-broken login (as opposed to one
+        flaky attempt) stops the run cleanly via the same
+        `executor.abort_reason` mechanism already used for rate-limit and
+        repeated-401 aborts, rather than letting every remaining operation
+        individually discover the same failure one request at a time.
+
+        Returns:
+            True once consecutive proactive-refresh failures reach
+            `proactive_refresh_give_up_after` (default 3).
+        """
+        return self._consecutive_refresh_failures >= self._refresh_give_up_threshold
 
     def _is_expiring_soon(self, ctx: AuthContext) -> bool:
         """Check whether a cached AuthContext is within its refresh margin.
@@ -193,12 +445,31 @@ class AuthAgent(BaseAgent):
         if scheme is AuthScheme.BASIC:
             return self._acquire_basic()
         if scheme in (AuthScheme.BEARER, AuthScheme.JWT):
-            return await self._acquire_bearer_via_login()
+            # AUTH_MODE, when set explicitly, always wins -- a leftover
+            # AUTH_STATIC_TOKEN from an earlier setup (easy to forget to
+            # delete rather than comment out) must NOT silently override an
+            # explicit AUTH_MODE=login_endpoint, or every login_endpoint run
+            # quietly reverts to the old dead/stale token with no error at
+            # all. Only in "auto" (no AUTH_MODE set) does a present
+            # AUTH_STATIC_TOKEN win, for backward compatibility with a setup
+            # that never declared AUTH_MODE to begin with.
+            if self._active_mode == "login_endpoint":
+                return await self._acquire_via_login_endpoint()
+            if self._active_mode == "static_token" or (
+                self._active_mode == "auto" and os.environ.get("AUTH_STATIC_TOKEN")
+            ):
+                token = os.environ.get("AUTH_STATIC_TOKEN", "").strip()
+                if not token:
+                    raise AgentError("AUTH_STATIC_TOKEN is required when AUTH_MODE=static_token")
+                return AuthContext(scheme=AuthScheme.BEARER, token=token)
+            return await self._acquire_via_login_endpoint()
         if scheme is AuthScheme.OAUTH2_CLIENT_CREDENTIALS:
             return await self._acquire_oauth2_client_credentials()
         if scheme is AuthScheme.OAUTH2_PASSWORD:
             return await self._acquire_oauth2_password()
         if scheme is AuthScheme.OAUTH2_AUTH_CODE_PKCE:
+            if self._active_mode == "refresh_token" or os.environ.get("AUTH_REFRESH_TOKEN"):
+                return await self._acquire_oauth2_refresh()
             return await self._acquire_oauth2_pkce()
         if scheme is AuthScheme.MTLS:
             return self._acquire_mtls()
@@ -258,12 +529,20 @@ class AuthAgent(BaseAgent):
     # -- Token-endpoint based schemes ------------------------------------
 
     @retry(reraise=True, stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=1, max=10))
-    async def _post_token_endpoint(self, token_url: str, data: dict[str, str]) -> dict[str, Any]:
+    async def _post_token_endpoint(
+        self,
+        token_url: str,
+        data: dict[str, str],
+        basic_auth: Optional[tuple[str, str]] = None,
+    ) -> dict[str, Any]:
         """POST to an OAuth2-style token endpoint and return the JSON body.
 
         Args:
             token_url: The token endpoint URL.
             data: Form-encoded POST body.
+            basic_auth: Optional (client_id, client_secret) sent as an HTTP
+                Basic Authorization header, the form RFC 6749 recommends
+                and Spotify documents for confidential clients.
 
         Returns:
             The parsed JSON response.
@@ -274,10 +553,11 @@ class AuthAgent(BaseAgent):
         """
         try:
             async with httpx.AsyncClient(timeout=30.0) as client:
-                response = await client.post(token_url, data=data)
+                response = await client.post(token_url, data=data, auth=basic_auth)
                 response.raise_for_status()
                 return response.json()
         except httpx.HTTPError as exc:
+            # Never include `data` here: it can carry secrets/refresh tokens.
             raise AgentError(f"Token endpoint {token_url} failed: {exc}") from exc
 
     async def _acquire_oauth2_client_credentials(self) -> AuthContext:
@@ -299,11 +579,8 @@ class AuthAgent(BaseAgent):
             )
         payload = await self._post_token_endpoint(
             token_url,
-            {
-                "grant_type": "client_credentials",
-                "client_id": client_id,
-                "client_secret": client_secret,
-            },
+            {"grant_type": "client_credentials"},
+            basic_auth=(client_id, client_secret),
         )
         return self._auth_context_from_token_payload(
             AuthScheme.OAUTH2_CLIENT_CREDENTIALS, payload
@@ -337,43 +614,6 @@ class AuthAgent(BaseAgent):
         )
         return self._auth_context_from_token_payload(AuthScheme.OAUTH2_PASSWORD, payload)
 
-    async def _acquire_bearer_via_login(self) -> AuthContext:
-        """Acquire a bearer token by POSTing credentials to a login endpoint.
-
-        Many APIs that declare `type: http, scheme: bearer` do not use a
-        formal OAuth2 grant at all -- they expose a plain
-        POST /login {username, password} -> {token} endpoint. This method
-        covers that common case using AUTH_LOGIN_URL.
-
-        Returns:
-            An AuthContext with the returned token as a bearer token.
-
-        Raises:
-            AgentError: If required environment variables are missing or
-                the login endpoint does not return a recognizable token
-                field.
-        """
-        login_url = os.environ.get("AUTH_LOGIN_URL")
-        username = os.environ.get("AUTH_USERNAME")
-        password = os.environ.get("AUTH_PASSWORD")
-        if not login_url or not username or not password:
-            raise AgentError("AUTH_LOGIN_URL, AUTH_USERNAME, AUTH_PASSWORD are required for bearer auth")
-
-        try:
-            async with httpx.AsyncClient(timeout=30.0) as client:
-                response = await client.post(
-                    login_url, json={"username": username, "password": password}
-                )
-                response.raise_for_status()
-                payload = response.json()
-        except httpx.HTTPError as exc:
-            raise AgentError(f"Login endpoint {login_url} failed: {exc}") from exc
-
-        token = payload.get("token") or payload.get("access_token") or payload.get("jwt")
-        if not token:
-            raise AgentError(f"Login response contained no recognizable token field: {payload!r}")
-        return AuthContext(scheme=AuthScheme.BEARER, token=token)
-
     def _auth_context_from_token_payload(
         self, scheme: AuthScheme, payload: dict[str, Any]
     ) -> AuthContext:
@@ -399,6 +639,162 @@ class AuthAgent(BaseAgent):
             refresh_token=payload.get("refresh_token"),
             expires_at=expires_at,
             scopes=(payload.get("scope", "") or "").split() if isinstance(payload.get("scope"), str) else [],
+        )
+
+    async def _acquire_oauth2_refresh(self) -> AuthContext:
+        """Obtain an access token from a refresh token (no browser involved).
+
+        The refresh token comes from the last context (so a rotated token
+        is used on the next refresh) or, the first time, from
+        AUTH_REFRESH_TOKEN. Obtain one once with
+        scripts/spotify_get_refresh_token.py.
+
+        Returns:
+            An AuthContext populated from the token response; if the
+            server did not rotate the refresh token, the previous one is
+            carried forward so later refreshes keep working.
+
+        Raises:
+            AgentError: If AUTH_TOKEN_URL, AUTH_CLIENT_ID or a refresh
+                token is missing, or the token endpoint rejects it.
+        """
+        token_url = os.environ.get("AUTH_TOKEN_URL")
+        client_id = os.environ.get("AUTH_CLIENT_ID")
+        client_secret = os.environ.get("AUTH_CLIENT_SECRET")
+        refresh_token = (
+            self.current_context.refresh_token if self.current_context else None
+        ) or os.environ.get("AUTH_REFRESH_TOKEN")
+        if not token_url or not client_id or not refresh_token:
+            raise AgentError(
+                "AUTH_TOKEN_URL, AUTH_CLIENT_ID and AUTH_REFRESH_TOKEN are required for refresh_token mode"
+            )
+        form = {"grant_type": "refresh_token", "refresh_token": refresh_token}
+        basic_auth: Optional[tuple[str, str]] = None
+        if client_secret:
+            basic_auth = (client_id, client_secret)
+        else:
+            form["client_id"] = client_id  # public client / PKCE flow
+        payload = await self._post_token_endpoint(token_url, form, basic_auth=basic_auth)
+        ctx = self._auth_context_from_token_payload(AuthScheme.OAUTH2_AUTH_CODE_PKCE, payload)
+        if not ctx.refresh_token:
+            ctx.refresh_token = refresh_token
+        return ctx
+
+    async def _acquire_via_login_endpoint(self) -> AuthContext:
+        """Log in to a plain JSON username/password endpoint for a fresh token.
+
+        For APIs like VAmPI, whose login is a simple
+        POST {"username": ..., "password": ...} -> {"auth_token": "..."}
+        rather than real OAuth2 -- and in VAmPI's case, whose tokens expire
+        after only 60 SECONDS, so a token pasted into .env is often already
+        dead by the time a run reaches it. This mode logs in fresh every
+        time acquire_token() or refresh_current() is called, including the
+        proactive refresh in ensure_fresh() (see AUTH_LOGIN_ASSUMED_TTL_SECONDS
+        below): no token in .env is ever reused past its first use.
+
+        This is also what scheme auto-detection (AUTH_MODE=auto) falls back
+        to for a BEARER/JWT-declaring spec with no AUTH_STATIC_TOKEN set --
+        AUTH_MODE=login_endpoint exists mainly to make that choice explicit
+        and self-documenting rather than implicit.
+
+        Env vars:
+          AUTH_LOGIN_URL -- the login endpoint.
+          AUTH_USERNAME / AUTH_PASSWORD -- credentials to send.
+          AUTH_LOGIN_USERNAME_FIELD / AUTH_LOGIN_PASSWORD_FIELD -- JSON
+            field names for the request body (default "username"/"password").
+          AUTH_LOGIN_TOKEN_FIELD -- dotted path to the token in the JSON
+            response (e.g. "data.token" for a nested response). If unset,
+            the response's top level is checked for "auth_token", "token",
+            "access_token" and "jwt", in that order.
+          AUTH_LOGIN_ASSUMED_TTL_SECONDS -- since a plain login response
+            rarely states its own expiry, this is how long the token is
+            ASSUMED good for (default 45s -- intentionally conservative;
+            set it well under the API's real token lifetime, which you may
+            need to find out by testing, not under this fuzzer's control).
+            Combined with token_refresh_margin_seconds (default 60s, see
+            config), a short assumed TTL means ensure_fresh() will log in
+            again before essentially every request -- correct and safe for
+            a short-lived-token API, and cheap for a small one like VAmPI.
+
+        Returns:
+            A fresh BEARER AuthContext.
+
+        Raises:
+            AgentError: If the required env vars are missing, the login
+                request fails, or the token field isn't found (or isn't a
+                string) in the response.
+        """
+        url = os.environ.get("AUTH_LOGIN_URL", "").strip()
+        username = os.environ.get("AUTH_USERNAME", "")
+        password = os.environ.get("AUTH_PASSWORD", "")
+        if not url or not username or not password:
+            raise AgentError(
+                "AUTH_LOGIN_URL, AUTH_USERNAME and AUTH_PASSWORD are required for AUTH_MODE=login_endpoint"
+            )
+        username_field = os.environ.get("AUTH_LOGIN_USERNAME_FIELD", "username")
+        password_field = os.environ.get("AUTH_LOGIN_PASSWORD_FIELD", "password")
+        token_field = os.environ.get("AUTH_LOGIN_TOKEN_FIELD", "").strip()
+        try:
+            ttl = float(os.environ.get("AUTH_LOGIN_ASSUMED_TTL_SECONDS", "45"))
+        except ValueError as exc:
+            raise AgentError("AUTH_LOGIN_ASSUMED_TTL_SECONDS must be a number") from exc
+
+        try:
+            async with httpx.AsyncClient(timeout=30.0) as client:
+                response = await client.post(
+                    url, json={username_field: username, password_field: password}
+                )
+                response.raise_for_status()
+                data = response.json()
+        except httpx.HTTPError as exc:
+            # Never include the response body here: a failed login can echo
+            # the submitted credentials back.
+            raise AgentError(f"Login endpoint {url} failed: {exc}") from exc
+
+        token = self._extract_login_token(data, token_field)
+        return AuthContext(
+            scheme=AuthScheme.BEARER,
+            token=token,
+            expires_at=datetime.now(timezone.utc) + timedelta(seconds=ttl),
+        )
+
+    @staticmethod
+    def _extract_login_token(data: Any, token_field: str) -> str:
+        """Pull the token out of a login response.
+
+        Args:
+            data: The parsed JSON login response.
+            token_field: A dotted path ("data.token") if the caller set
+                AUTH_LOGIN_TOKEN_FIELD explicitly; empty to try a short list
+                of common top-level field names instead (the un-configured
+                default, matching plain APIs that use one of them).
+
+        Returns:
+            The token string.
+
+        Raises:
+            AgentError: If the configured field path doesn't resolve to a
+                string, or (unconfigured case) none of the common field
+                names are present.
+        """
+        if token_field:
+            node: Any = data
+            for part in token_field.split("."):
+                if not isinstance(node, dict) or part not in node:
+                    raise AgentError(f"Login response had no field '{token_field}'")
+                node = node[part]
+            if not isinstance(node, str):
+                raise AgentError(f"Login response field '{token_field}' was not a string token")
+            return node
+
+        if isinstance(data, dict):
+            for candidate in ("auth_token", "token", "access_token", "jwt"):
+                value = data.get(candidate)
+                if isinstance(value, str):
+                    return value
+        raise AgentError(
+            f"Login response had none of the common token fields (auth_token/token/access_token/jwt): "
+            f"{data!r}. Set AUTH_LOGIN_TOKEN_FIELD to the correct field name (dotted path for nested)."
         )
 
     # -- OAuth2 Authorization Code + PKCE via headless Playwright --------
@@ -433,16 +829,20 @@ class AuthAgent(BaseAgent):
 
         code_verifier, code_challenge = generate_pkce_pair()
         state_param = secrets.token_urlsafe(16)
-        query = urlencode(
-            {
-                "response_type": "code",
-                "client_id": client_id,
-                "redirect_uri": redirect_uri,
-                "code_challenge": code_challenge,
-                "code_challenge_method": "S256",
-                "state": state_param,
-            }
-        )
+        authorize_params = {
+            "response_type": "code",
+            "client_id": client_id,
+            "redirect_uri": redirect_uri,
+            "code_challenge": code_challenge,
+            "code_challenge_method": "S256",
+            "state": state_param,
+        }
+        # Without `scope` the token carries no scopes at all and every
+        # user-scoped endpoint answers 403. Space-separated, as per RFC 6749.
+        scopes = os.environ.get("AUTH_SCOPES", "").strip()
+        if scopes:
+            authorize_params["scope"] = scopes
+        query = urlencode(authorize_params)
         full_authorize_url = f"{authorize_url}?{query}"
 
         auth_code = await self._drive_browser_login(full_authorize_url, redirect_uri, username, password)

@@ -6,6 +6,14 @@ weighted strategies: grammar, llm_guided, mutation, boundary, adversarial.
 from __future__ import annotations
 
 import random
+
+# Mass-assignment probe field names, per ScanREST's (Thilagam et al. 2026)
+# mutation table -- common privilege-escalation attribute names an API's
+# request schema would never legitimately declare as client-settable.
+_MASS_ASSIGNMENT_FIELDS = (
+    "isAdmin", "is_admin", "admin", "role", "roles", "isSuperuser",
+    "is_superuser", "permissions", "privilege", "accountType",
+)
 import re
 import string
 import uuid
@@ -237,6 +245,13 @@ class PayloadGenAgent(BaseAgent):
             payload_cfg.get("strategy_weights") or dict(_DEFAULT_STRATEGY_WEIGHTS)
         )
         self._llm_temperature: float = payload_cfg.get("llm_temperature", 0.7)
+        # "valid": dependency-discovery probes use only schema-valid values
+        # (spec examples/enums/grammar) plus real values flowed in from
+        # earlier responses -- no boundary/adversarial noise, no optional
+        # parameters -- so a 2xx/4xx actually says something about the
+        # dependency. "fuzz": the original randomized strategy mix.
+        self.probe_mode: str = str(payload_cfg.get("probe_mode", "valid")).lower()
+        self._mass_assignment_rate: float = float(payload_cfg.get("mass_assignment_rate", 0.3))
         self.pattern_memory = PatternMemory()
         # Reset at the start of every build_request() call; accumulates
         # which strategy generated each field's value so the finished
@@ -368,6 +383,92 @@ class PayloadGenAgent(BaseAgent):
             return stripped
         except ValueError:
             return grammar_value(schema)
+
+    async def build_probe_request(
+        self, op: Operation, state: FuzzerState, overrides: Optional[dict[str, Any]] = None
+    ) -> Request:
+        """Build a schema-valid request, with chosen fields forced to real values.
+
+        Unlike build_request(), nothing here is randomized by strategy:
+        required parameters take the spec's example/enum value (or a plain
+        grammar value), optional parameters are omitted, and any name in
+        `overrides` (a parameter or a top-level body field) receives
+        exactly the supplied value. The orchestrator uses this for
+        dependency discovery, where a response is only informative if the
+        request was otherwise valid.
+
+        Args:
+            op: The Operation to instantiate a request for.
+            state: The shared FuzzerState (for base URL and auth).
+            overrides: Field name -> value to force, e.g. a real id
+                returned by an earlier response.
+
+        Returns:
+            A Request whose `generation_strategy` is "flow_probe" -- not in
+            the oracle's adversarial/boundary vocabulary, so those
+            detectors correctly stay quiet for it.
+        """
+        overrides = overrides or {}
+        self._current_request_strategies = []
+
+        base_url = state.ir.base_url.rstrip("/") if state.ir else ""
+        path = op.path
+        query_params: dict[str, Any] = {}
+        headers: dict[str, str] = {}
+
+        for param in op.parameters:
+            if param.name in overrides:
+                value = overrides[param.name]
+            elif param.required or param.location is ParamLocation.PATH:
+                value = grammar_value(param.schema_)
+            else:
+                continue
+            if param.location is ParamLocation.PATH:
+                path = path.replace("{" + param.name + "}", quote(str(value), safe=""))
+            elif param.location is ParamLocation.QUERY:
+                query_params[param.name] = value
+            elif param.location is ParamLocation.HEADER:
+                headers[param.name] = sanitize_header_value(str(value))
+
+        body: Optional[Any] = None
+        if op.request_body is not None:
+            body = self._build_valid_body(op.request_body, overrides)
+            if op.method.upper() in ("POST", "PUT", "PATCH"):
+                # Otherwise-valid, real-id-bearing requests are exactly where a
+                # mass-assignment probe matters most: a field that only takes
+                # effect alongside legitimate data, not one a schema-fuzz run
+                # would reject for an unrelated reason first.
+                body = self._maybe_inject_mass_assignment(body, op.request_body)
+
+        return Request(
+            request_id=str(uuid.uuid4()),
+            op_id=op.op_id,
+            method=op.method,
+            url=f"{base_url}{path}",
+            headers=headers,
+            query_params=query_params,
+            body=body,
+            auth_context=state.auth_context,
+            generation_strategy="flow_probe",
+        )
+
+    def _build_valid_body(self, schema: Schema, overrides: dict[str, Any]) -> Any:
+        """Build a schema-valid body, forcing top-level fields named in `overrides`.
+
+        Args:
+            schema: The request body's Schema.
+            overrides: Top-level field name -> forced value.
+
+        Returns:
+            The constructed body value (objects get every declared
+            property, using spec examples where present).
+        """
+        if schema.type == "object" and schema.properties:
+            return {
+                name: overrides[name] if name in overrides else grammar_value(prop_schema)
+                for name, prop_schema in schema.properties.items()
+            }
+        return grammar_value(schema)
 
     async def build_request_with_override(
         self, op: Operation, state: FuzzerState, field_name: str, override_value: Any
@@ -508,6 +609,8 @@ class PayloadGenAgent(BaseAgent):
         body: Optional[Any] = None
         if op.request_body is not None:
             body = await self._build_body_value(op.request_body)
+            if op.method.upper() in ("POST", "PUT", "PATCH"):
+                body = self._maybe_inject_mass_assignment(body, op.request_body)
 
         return Request(
             request_id=str(uuid.uuid4()),
@@ -520,6 +623,34 @@ class PayloadGenAgent(BaseAgent):
             auth_context=state.auth_context,
             generation_strategy=self._dominant_strategy(),
         )
+
+    def _maybe_inject_mass_assignment(self, body: Any, schema: Schema) -> Any:
+        """Occasionally add one undeclared privileged field to an object body.
+
+        Per ScanREST's (Thilagam et al. 2026) mass-assignment mutation: a
+        field like "isAdmin" that the schema never declares is added
+        alongside the normal, valid fields. The oracle's
+        check_mass_assignment() then looks for the server accepting it and
+        reflecting it back, rather than silently dropping it.
+
+        Args:
+            body: The already-built request body.
+            schema: The request body's Schema (used to avoid "adding" a
+                field that's actually already declared).
+
+        Returns:
+            `body` with one extra field injected (probability
+            `_mass_assignment_rate`), or `body` unchanged.
+        """
+        if not isinstance(body, dict) or random.random() >= self._mass_assignment_rate:
+            return body
+        declared = set((schema.properties or {}).keys()) if schema.type == "object" else set()
+        candidates = [f for f in _MASS_ASSIGNMENT_FIELDS if f not in declared]
+        if not candidates:
+            return body
+        field = random.choice(candidates)
+        self._current_request_strategies.append("adversarial")
+        return {**body, field: True}
 
     def _dominant_strategy(self) -> Optional[str]:
         """Pick the single most security-interesting strategy used across

@@ -1,0 +1,216 @@
+# Spotify Web API, public catalog, UNRESTRICTED -- no include_operations list.
+# Use this to re-verify which endpoints Spotify's Development Mode actually
+# allows (it changes without notice) -- most will come back 403, and that is
+# Spotify's own access control working correctly, not a bug to fix. Re-derive
+# spotify_public.yaml's include_operations list from a fresh run's evidence
+# (200/404 = reachable, 403 = blocked) if this ever needs updating.
+#   python -m fuzzer.main run --spec https://raw.githubusercontent.com/sonallux/spotify-web-api/main/fixed-spotify-open-api.yml --config config/spotify_public_full.yaml
+# .env: same as spotify_public.yaml.
+
+runtime:
+  log_level: INFO
+  max_concurrent_requests: 10
+  default_timeout_seconds: 30
+  data_dir: ./data
+
+dependency_discovery:
+  static_only: false
+  # Phase B alone needs >= one request per operation, plus control probes
+  # (one per consumer parameter the first time it is confirmed) and Phase C
+  # candidates (two requests each). 150 was too tight for ~100 operations.
+  max_probing_requests: 500
+  # Max times one operation may be re-probed with new real values.
+  max_attempts_per_op: 4
+  # After a real value is accepted, send one same-shaped fake value to prove
+  # the parameter is actually validated before calling the edge confirmed.
+  control_probe_on_confirm: true
+  # Phase C skips id candidates whose resource type cannot match the target
+  # parameter (an album id fed to a show id): certain 404s that only burn
+  # budget. Set false to hunt for wrong-resource-type acceptance.
+  phase_c_type_filter: true
+  # Operations never to probe, e.g. [PUT, POST, DELETE] for a read-only run,
+  # or ["/me/player"] to skip playback control. Pruned before probing, so
+  # coverage percentages only count operations that can be exercised.
+  exclude_methods: [PUT, POST, DELETE]
+  exclude_path_substrings: ["/me"]
+  # Allowlist of "METHOD /path" strings (placeholder names ignored). When
+  # non-empty, ONLY these operations are probed -- for targets that support
+  # just a subset of their published spec.
+  include_operations: []
+  # Stop with a clear error if this many requests were sent and none
+  # returned 2xx (credentials, account or access-rule problem). 0 disables.
+  zero_success_abort_after: 20
+  # BOLA/IDOR probing: after Phase B/C, replay requests that used a real id
+  # from the PRIMARY identity's own traffic, but authenticated as a SECOND
+  # identity (see AUTH2_* in .env.example). A 2xx there is a Broken Object
+  # Level Authorization finding. 0 disables; skipped entirely (no error) if
+  # AUTH2_MODE isn't set in .env.
+  max_bola_requests: 0  # needs a second throwaway Spotify account; see .env.example
+  # SQLi verification (Phase D): differential boolean probe on every
+  # candidate string path/query parameter that already has a known-real
+  # value (runs regardless of probe_mode -- it's a targeted check, not
+  # general fuzzing). Each op costs 3 requests (baseline/true/false).
+  max_sqli_probe_ops: 15
+  # Slower, noisier fallback for boolean-inconclusive candidates: a
+  # SLEEP-style payload, reproduced once before being reported. Off by
+  # default since it adds real wall-clock delay per attempt.
+  attempt_time_based_sqli: false
+  max_time_based_sqli_ops: 3
+  max_discovery_layers: 3
+  # Keep at most this many static-layer candidate producers per consumer
+  # parameter (ranked by confidence); caps how much graph_reasoner's
+  # info-gain score can be inflated by a pile of low-confidence candidates
+  # all competing for the same parameter, which otherwise draws probing
+  # budget disproportionately. Runtime-verified edges are never capped.
+  # <= 0 disables.
+  max_candidates_per_consumer: 6
+  info_gain_threshold: 0.05
+  prefer_get_over_post: true
+  batch_via_list_endpoints: true
+  respect_rate_limits: true
+  response_mining_depth: 5
+  confidence_thresholds:
+    static_schema: 0.90
+    semantic: 0.75
+    llm_inferred: 0.70
+    path_hierarchy: 0.85
+    example_mined: 0.95
+    runtime_confirmed: 1.00
+
+agents:
+  spec_parser:
+    enabled: true
+    supported_formats: [openapi_3, openapi_31, swagger_2]
+  semantic:
+    enabled: true
+    embedding_model: ${EMBEDDING_MODEL}
+    similarity_threshold: 0.85
+    batch_size: 32
+    use_llm_verification: false  # Groq free tier throttled and returned unparseable output here
+  dependency:
+    enabled: true
+    strategies: [static_schema, semantic, path_hierarchy, example_mining]
+  auth:
+    enabled: true
+    supported_schemes:
+      - api_key
+      - basic
+      - bearer
+      - jwt
+      - oauth2_authorization_code
+      - oauth2_client_credentials
+      - oauth2_pkce
+    token_refresh_margin_seconds: 60
+    max_auth_retries: 3
+  payload_gen:
+    enabled: true
+    strategies: [grammar, llm_guided, mutation, boundary, adversarial]
+    strategy_weights:
+      grammar: 0.4
+      llm_guided: 0.2
+      mutation: 0.2
+      boundary: 0.1
+      adversarial: 0.1
+    llm_temperature: 0.7
+    mutations_per_field: 5
+    # valid: dependency probes use only schema-valid values (spec examples,
+    # enums, real ids from earlier responses) and omit optional parameters,
+    # so a response is evidence about the dependency. fuzz: the original
+    # randomized strategy mix (boundary/adversarial/mutation) for every probe.
+    probe_mode: valid
+  executor:
+    enabled: true
+    retry_max_attempts: 3
+    retry_backoff_seconds: 1
+    circuit_breaker_threshold: 5
+    inject_trace_headers: true
+    # Minimum gap between requests (0 = unthrottled). Spotify: ~0.2-0.3.
+    min_request_interval_seconds: 0.25
+    # A 429 with Retry-After at or below this is waited out and retried; a
+    # longer one stops the run cleanly instead of hammering the API.
+    max_retry_after_seconds: 30
+    # Stop after this many consecutive 401s that survive a token refresh.
+    auth_failure_abort_threshold: 5
+  oracle:
+    enabled: true
+    detectors:
+      - schema_violation
+      - state_inconsistency
+      - idempotency
+      - auth_bypass
+      - info_disclosure
+      - sensitive_field_exposure
+      - unexpected_input_acceptance
+      - verbose_error
+      - rate_limiting
+      - mass_assignment
+      - ssrf
+      - excessive_data_exposure
+      # semantic_anomaly is now safe to leave enabled: it's gated behind
+      # is_response_interesting() (see oracle.py), so it only calls the
+      # LLM for 4xx/5xx responses, unexpected 2xx acceptances, or
+      # responses already showing an info-disclosure/sensitive-field
+      # signal -- not every single response, which is what made it
+      # expensive before this gate existed.
+    replay_verification:
+      enabled: true
+      # Only GET/HEAD are safe to auto-replay without risking side effects
+      # (duplicate creates, unintended state changes). POST/PUT/DELETE
+      # findings stay at STRONG_CANDIDATE unless replay is explicitly
+      # widened here.
+      methods: [GET, HEAD]
+      # Extra requests sent per finding to confirm reproducibility. Total
+      # cost is (attempts * number of eligible findings), so this is a
+      # deliberate budget trade-off, not free -- only findings at or above
+      # min_severity are replay-verified to keep that cost bounded.
+      attempts: 2
+      min_severity: medium
+  recon:
+    enabled: true
+    # ReconAgent has no LLM/tunable knobs of its own today -- artifact
+    # classification and novel-candidate matching are both pure heuristics.
+  graph_reasoner:
+    enabled: true
+    strategy: information_gain
+    epsilon: 0.1
+    use_gnn: true
+    gnn_update_frequency: 10
+
+knowledge:
+  neo4j:
+    uri: ${NEO4J_URI}
+    user: ${NEO4J_USER}
+    password: ${NEO4J_PASSWORD}
+    database: ""  # leave blank to auto-resolve; only set if you know your exact Neo4j database name
+  qdrant:
+    url: ${QDRANT_URL}
+    api_key: ${QDRANT_API_KEY}
+    collection_name: fuzzer_embeddings
+    vector_size: 384
+    distance: Cosine
+  memory:
+    max_response_cache_mb: 500
+    max_session_cache_entries: 1000
+
+llm:
+  api_key: ${GROQ_API_KEY}
+  models:
+    main: ${GROQ_MODEL_MAIN}
+    light: ${GROQ_MODEL_LIGHT}
+  request_timeout_seconds: 60
+  max_retries: 2
+
+gnn:
+  architecture: graphsage
+  hidden_dim: 128
+  num_layers: 2
+  learning_rate: 0.001
+  reward_weights:
+    new_edges: 1.0
+    new_bugs: 5.0
+    coverage_gain: 0.5
+
+reporting:
+  output_dir: ./data/runs
+  formats: [json, html, sarif]
+  include_evidence: true

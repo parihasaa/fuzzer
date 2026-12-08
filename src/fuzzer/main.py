@@ -2,8 +2,9 @@
 
 Loads configuration, runs the full two-phase pipeline via
 fuzzer.orchestrator.run_fuzzer, writes a timestamped run report (JSON,
-HTML, and a minimal SARIF file for the bugs found) under
-<reporting.output_dir>/<run_id>/, and prints a summary to the console.
+HTML, a minimal SARIF file for the bugs found, and the full request/
+response traffic log) under <reporting.output_dir>/<run_id>/, and prints
+a summary to the console.
 """
 
 from __future__ import annotations
@@ -123,6 +124,30 @@ def _build_sarif(state: FuzzerState) -> dict[str, Any]:
         "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
         "version": "2.1.0",
         "runs": [{"tool": {"driver": {"name": "fuzzer", "version": "0.1.0"}}, "results": results}],
+    }
+
+
+def _build_request_log_payload(state: FuzzerState) -> dict[str, Any]:
+    """Build the request_response_log.json-ready payload for this run.
+
+    Pulls from `state.request_log`, which already holds one flat,
+    redacted (auth headers only -- bodies are left intact on purpose)
+    record per request/response exchange, populated by the orchestrator's
+    `_safe_send` choke point across every pass (dependency probing, BOLA,
+    SQLi, JWT, NoSQLi, BFLA, mass assignment, edge-closure sweep, replay
+    verification, etc).
+
+    Args:
+        state: The final FuzzerState returned by run_fuzzer().
+
+    Returns:
+        A JSON-serializable dict with a generation timestamp, the total
+        request count, and the full ordered list of exchanges.
+    """
+    return {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "total_requests": len(state.request_log),
+        "entries": [entry.model_dump(mode="json") for entry in state.request_log],
     }
 
 
@@ -309,6 +334,19 @@ def _write_reports(state: FuzzerState, settings: Any) -> Path:
     if "sarif" in formats:
         (run_dir / "report.sarif").write_text(json.dumps(_build_sarif(state), indent=2))
 
+    # Full request/response traffic log -- every exchange sent this run
+    # (dependency probing, BOLA, SQLi, JWT, NoSQLi, BFLA, mass assignment,
+    # edge-closure sweep, replay verification, ...), with auth-bearing
+    # header values redacted at capture time by the orchestrator. Written
+    # into this same run_dir so it sits literally alongside metrics.json/
+    # report.html/report.sarif rather than in a separate flat directory.
+    # Controlled by reporting.include_request_log (default on); skipped
+    # entirely if nothing was ever sent (e.g. the spec failed to parse).
+    if reporting_cfg.get("include_request_log", True) and state.request_log:
+        (run_dir / "request_response_log.json").write_text(
+            json.dumps(_build_request_log_payload(state), indent=2, default=str)
+        )
+
     return run_dir
 
 
@@ -334,6 +372,7 @@ def run(spec_source: str, config_path: str) -> None:
     heuristic_count = sum(1 for b in state.bugs_found if b.confirmation_tier.value == "heuristic_observation")
 
     table.add_row("Requests sent", str(state.requests_sent))
+    table.add_row("Request/response log entries", str(len(state.request_log)))
     table.add_row("Bugs: confirmed", str(confirmed_count))
     table.add_row("Bugs: strong candidate", str(strong_count))
     table.add_row("Bugs: heuristic (unconfirmed)", str(heuristic_count))

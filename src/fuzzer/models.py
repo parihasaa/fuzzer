@@ -44,10 +44,20 @@ class EdgeType(str, Enum):
     is the "found a dependency the spec never mentioned" signal.
     """
 
+    CRUD = "crud"
+    CONSTRAINT = "constraint"
     STATIC_SCHEMA = "static_schema"
     SEMANTIC = "semantic"
     LLM_INFERRED = "llm_inferred"
     PATH_HIERARCHY = "path_hierarchy"
+    # From ScanREST (Thilagam et al.): control-flow edges inferred from
+    # keyword/security-requirement heuristics, not parameter matching.
+    # AUTHENTICATION: an auth operation (login/token) -> any operation whose
+    # spec declares a security requirement. WORKFLOW: a signup-like
+    # operation -> a login-like operation. Both are always 100% confident
+    # ordering constraints, not probabilistic data-flow guesses.
+    AUTHENTICATION = "authentication"
+    WORKFLOW = "workflow"
     EXAMPLE_MINED = "example_mined"
     RUNTIME_CONFIRMED = "runtime_confirmed"
     RUNTIME_DISCOVERED = "runtime_discovered"
@@ -318,6 +328,69 @@ class Response(BaseModel):
     body: Any
     latency_ms: float
     timestamp: datetime
+
+
+class RequestLogEntry(BaseModel):
+    """One sent-request / received-response pair, kept for the full-traffic
+    log written alongside the HTML/SARIF reports.
+
+    This is deliberately a FLAT record (not just "a Request plus a
+    Response") so the written-out log is self-contained and directly
+    readable/greppable without cross-referencing two lists by request_id,
+    and so the endpoint actually hit is a first-class field rather than
+    something you have to reconstruct from `request.url` every time.
+
+    Attributes:
+        sequence: 1-based order this request was sent in, for this run.
+        timestamp: When the response was received (or when the attempt
+            failed, if no response came back).
+        method: HTTP method sent.
+        endpoint: The fully-resolved URL that was actually hit (path
+            params substituted) -- "to which endpoint the request was
+            sent", as asked for.
+        op_id: The Operation this request instantiates, for cross-
+            referencing against the dependency graph / findings.
+        generation_strategy: Which pass/strategy produced this request
+            (e.g. "grammar", "bola_probe", "jwt_forgery", "mass_assignment_
+            active_verification", "state_verification", ...) -- lets you
+            filter the log down to "just the requests round 3's new pass
+            sent", for example.
+        request_headers: Headers as sent, with any Authorization/token-
+            bearing header value replaced by a fixed redaction marker (see
+            `redact_auth_header` below) -- the log is meant to be safe to
+            attach to a bug report or share with a teammate without also
+            handing them a live session token.
+        request_query_params: Query parameters as sent.
+        request_body: Request body as sent (unredacted -- a privileged
+            field planted on purpose, e.g. by the mass-assignment pass, is
+            exactly what you want visible here).
+        response_status: HTTP status code received, or None if the
+            request could not be sent/no response came back at all (see
+            `send_error`).
+        response_headers: Response headers, or {} if there was no response.
+        response_body: Parsed response body, or None if there was no
+            response.
+        latency_ms: Response latency, or None if there was no response.
+        send_error: If the request could not be sent or errored out
+            (`_safe_send` returning None), a short description of why.
+            None on a normal send/response, however the response's own
+            status code came out.
+    """
+
+    sequence: int
+    timestamp: datetime
+    method: str
+    endpoint: str
+    op_id: str
+    generation_strategy: Optional[str] = None
+    request_headers: dict[str, str] = Field(default_factory=dict)
+    request_query_params: dict[str, Any] = Field(default_factory=dict)
+    request_body: Optional[Any] = None
+    response_status: Optional[int] = None
+    response_headers: dict[str, str] = Field(default_factory=dict)
+    response_body: Any = None
+    latency_ms: Optional[float] = None
+    send_error: Optional[str] = None
 
 
 # ---------------------------------------------------------------------------
@@ -659,6 +732,16 @@ class FuzzerState(BaseModel):
         last_response: The most recently received Response, if any.
         should_continue: Set to False by GraphReasonerAgent (or the budget
             check in the orchestrator) to signal the main loop should stop.
+        request_log: Every request/response pair sent this run, in order,
+            across every phase and pass (Phase B/C dependency probing,
+            BOLA, SQLi, JWT, NoSQLi, BFLA, mass assignment, the edge-
+            closure sweep, replay verification -- everywhere `_safe_send`
+            or the replay path is used). Written out as its own file
+            alongside the HTML/SARIF reports at the end of the run; kept
+            on `state` itself (rather than, say, a module-level list) so
+            it's visible to anything else that inspects FuzzerState, and
+            round-trips correctly through LangGraph's own state passing
+            the same way every other field here does.
     """
 
     model_config = ConfigDict(arbitrary_types_allowed=True)
@@ -675,6 +758,7 @@ class FuzzerState(BaseModel):
     dependency_edges: list["DependencyEdge"] = Field(default_factory=list)
     last_response: Optional[Response] = None
     should_continue: bool = True
+    request_log: list["RequestLogEntry"] = Field(default_factory=list)
 
 
 # Resolve forward references introduced by the recursive Schema model and by

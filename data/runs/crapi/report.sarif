@@ -1,0 +1,432 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "fuzzer",
+          "version": "0.1.0"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on get_recent_posts: {\"violations\": [{\"path\": \"$\", \"expected_type\": \"array\", \"actual_type\": \"object\", \"kind\": \"type_mismatch\"}]}"
+          }
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/community/api/v2/community/posts/recent"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on get_workshop_users_all: {\"violations\": [{\"path\": \"$.users[0].available_credit\", \"expected_type\": \"integer\", \"actual_type\": \"number\", \"kind\": \"type_mismatch\"}, {\"path\": \"$.users[1].available_credit\", \"expected_type\": \"integer\", \"actual_type\": \"number\", \"kind\": \"type_mismatch\"}, {\"path\": \"$.users[2].available_credit\", \"expected_type\": \"integer\", \"actual_type\": \"number\", \"kind\": \"type_mismatch\"}, {\"path\": \"$.users[3].available_credit\", \"expected_type\": \"integer\", \"actual_type\": \"number\", \"kind\": \"type_mismatch\"}, {\"path\":"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/workshop/api/management/users/all"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on get_dashboard: {\"violations\": [{\"path\": \"$.video_name\", \"expected_type\": \"object\", \"actual_type\": \"null\", \"kind\": \"unexpected_null_for_structured_type\"}, {\"path\": \"$.video_url\", \"expected_type\": \"object\", \"actual_type\": \"null\", \"kind\": \"unexpected_null_for_structured_type\"}, {\"path\": \"$.picture_url\", \"expected_type\": \"object\", \"actual_type\": \"null\", \"kind\": \"unexpected_null_for_structured_type\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/identity/api/v2/user/dashboard"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "note",
+          "message": {
+            "text": "schema_violation on get_order_byID: {\"violations\": [{\"path\": \"$.orders\", \"issue\": \"missing_required_field\", \"kind\": \"missing_required_field\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/workshop/api/shop/orders/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on get_order_byID: {\"exposed_fields\": [\"card_number\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/workshop/api/shop/orders/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on get_post: {\"violations\": [{\"path\": \"$.comments[0]\", \"expected_type\": \"string\", \"actual_type\": \"object\", \"kind\": \"type_mismatch\"}, {\"path\": \"$.comments[1]\", \"expected_type\": \"string\", \"actual_type\": \"object\", \"kind\": \"type_mismatch\"}, {\"path\": \"$.comments[2]\", \"expected_type\": \"string\", \"actual_type\": \"object\", \"kind\": \"type_mismatch\"}, {\"path\": \"$.comments[3]\", \"expected_type\": \"string\", \"actual_type\": \"object\", \"kind\": \"type_mismatch\"}, {\"path\": \"$.comments[4]\", \"expected_type\": \"string\", \"actual_type\": "
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/community/api/v2/community/posts/LBJHtaAcrQiGgaZrhU5tES"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "differential_validation_gap",
+          "level": "error",
+          "message": {
+            "text": "differential_validation_gap on update_order: {\"artifact_kind\": \"id\", \"field\": \"product_id\", \"producer_op\": \"get_orders\", \"note\": \"A control value of the same shape as a real artifact was ALSO accepted (2xx) -- this field is not actually validated against the real artifact's value.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/workshop/api/shop/orders/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on upload_profile_video: {\"violations\": [{\"path\": \"$\", \"expected_type\": \"object\", \"actual_type\": \"string\", \"kind\": \"type_mismatch\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/identity/api/v2/user/videos"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on check_otp_v3: {\"violations\": [{\"path\": \"$\", \"expected_type\": \"object\", \"actual_type\": \"string\", \"kind\": \"type_mismatch\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/identity/api/auth/v3/check-otp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on check_otp_v2: {\"violations\": [{\"path\": \"$\", \"expected_type\": \"object\", \"actual_type\": \"string\", \"kind\": \"type_mismatch\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/identity/api/auth/v2/check-otp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on update_profile_pic: {\"violations\": [{\"path\": \"$\", \"expected_type\": \"object\", \"actual_type\": \"string\", \"kind\": \"type_mismatch\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/identity/api/v2/user/pictures"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on validate_coupon: {\"violations\": [{\"path\": \"$\", \"expected_type\": \"string\", \"actual_type\": \"object\", \"kind\": \"type_mismatch\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/community/api/v2/coupon/validate-coupon"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "note",
+          "message": {
+            "text": "schema_violation on contact_mechanic: {\"violations\": [{\"path\": \"$.message\", \"issue\": \"missing_required_field\", \"kind\": \"missing_required_field\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/workshop/api/merchant/contact_mechanic"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "note",
+          "message": {
+            "text": "schema_violation on get_order_byID: {\"violations\": [{\"path\": \"$.orders\", \"issue\": \"missing_required_field\", \"kind\": \"missing_required_field\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/workshop/api/shop/orders/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on get_order_byID: {\"exposed_fields\": [\"card_number\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/workshop/api/shop/orders/18"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "warning",
+          "message": {
+            "text": "schema_violation on get_post: {\"violations\": [{\"path\": \"$.comments[0]\", \"expected_type\": \"string\", \"actual_type\": \"object\", \"kind\": \"type_mismatch\"}, {\"path\": \"$.comments[1]\", \"expected_type\": \"string\", \"actual_type\": \"object\", \"kind\": \"type_mismatch\"}, {\"path\": \"$.comments[2]\", \"expected_type\": \"string\", \"actual_type\": \"object\", \"kind\": \"type_mismatch\"}, {\"path\": \"$.comments[3]\", \"expected_type\": \"string\", \"actual_type\": \"object\", \"kind\": \"type_mismatch\"}, {\"path\": \"$.comments[4]\", \"expected_type\": \"string\", \"actual_type\": "
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/community/api/v2/community/posts/LBJHtaAcrQiGgaZrhU5tES"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "note",
+          "message": {
+            "text": "schema_violation on get_order_byID: {\"violations\": [{\"path\": \"$.orders\", \"issue\": \"missing_required_field\", \"kind\": \"missing_required_field\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/workshop/api/shop/orders/26"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on get_order_byID: {\"exposed_fields\": [\"card_number\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/workshop/api/shop/orders/26"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema_violation",
+          "level": "note",
+          "message": {
+            "text": "schema_violation on get_order_byID: {\"violations\": [{\"path\": \"$.orders\", \"issue\": \"missing_required_field\", \"kind\": \"missing_required_field\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/workshop/api/shop/orders/26"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sensitive_field_exposure",
+          "level": "error",
+          "message": {
+            "text": "sensitive_field_exposure on get_order_byID: {\"exposed_fields\": [\"card_number\"]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/workshop/api/shop/orders/26"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "verbose_error",
+          "level": "note",
+          "message": {
+            "text": "verbose_error on get_location: {\"body_size\": 168}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/identity/api/v2/vehicle/2/location"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "unauthenticated_access",
+          "level": "error",
+          "message": {
+            "text": "unauthenticated_access on get_workshop_qr_code: {\"note\": \"A request with no credentials at all still received a 2xx on an operation that declares a security requirement in its spec.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/workshop/api/shop/return_qr_code"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "bfla",
+          "level": "error",
+          "message": {
+            "text": "bfla on get_mechanics: {\"note\": \"A path that looks function-restricted (admin/debug/internal/manage) was reachable by a second, non-privileged identity -- missing function-level authorization (OWASP API5).\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/workshop/api/mechanic/"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "bfla",
+          "level": "error",
+          "message": {
+            "text": "bfla on get_service_requests_for_mechanic: {\"note\": \"A path that looks function-restricted (admin/debug/internal/manage) was reachable by a second, non-privileged identity -- missing function-level authorization (OWASP API5).\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/workshop/api/mechanic/service_requests"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "user_enumeration",
+          "level": "warning",
+          "message": {
+            "text": "user_enumeration on forgot_password: {\"known_status\": 200, \"unknown_status\": 404, \"note\": \"status code alone reveals whether the account exists\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/identity/api/auth/forget-password"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "otp_weak_rate_limiting",
+          "level": "error",
+          "message": {
+            "text": "otp_weak_rate_limiting on check_otp_v3: {\"attempts\": 3, \"statuses\": [500], \"note\": \"3 consecutive wrong OTP/reset-code guesses in a row all got the same non-429 response -- no visible lockout/rate-limiting in this short burst. Lead only: a real brute-force would need far more attempts than this budget allows to prove the full keyspace is reachable.\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:8888/identity/api/auth/v3/check-otp"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

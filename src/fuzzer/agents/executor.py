@@ -10,6 +10,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Awaitable, Callable, Optional
 
+import anyio
 import httpx
 import structlog
 
@@ -18,6 +19,24 @@ from fuzzer.knowledge.memory import ResponseCache
 from fuzzer.models import AuthContext, AuthScheme, FuzzerState, Request, Response
 
 logger = structlog.get_logger(agent="executor")
+
+
+def _parse_retry_after(raw: Optional[str]) -> Optional[float]:
+    """Parse a Retry-After header given in seconds.
+
+    Args:
+        raw: The raw header value, or None.
+
+    Returns:
+        The delay in seconds, or None if absent or not a plain number
+        (HTTP-date forms are treated as unknown rather than parsed).
+    """
+    if raw is None:
+        return None
+    try:
+        return max(0.0, float(raw.strip()))
+    except ValueError:
+        return None
 
 
 def _apply_auth(request: Request) -> dict[str, str]:
@@ -92,6 +111,17 @@ class ExecutorAgent(BaseAgent):
         self._retry_backoff_seconds: float = executor_cfg.get("retry_backoff_seconds", 1)
         self._circuit_breaker_threshold: int = executor_cfg.get("circuit_breaker_threshold", 5)
         self._inject_trace_headers: bool = executor_cfg.get("inject_trace_headers", True)
+        # Pacing and rate-limit handling (previously `respect_rate_limits`
+        # was in the config but nothing read it).
+        self._min_interval: float = float(executor_cfg.get("min_request_interval_seconds", 0.0))
+        self._max_retry_after: float = float(executor_cfg.get("max_retry_after_seconds", 30))
+        self._auth_failure_threshold: int = int(executor_cfg.get("auth_failure_abort_threshold", 5))
+        self._last_request_ts: float = 0.0
+        self._consecutive_auth_failures: int = 0
+        # Set when the run should stop sending requests (a Retry-After too
+        # long to wait out, or credentials that keep failing). The
+        # orchestrator checks this after every send.
+        self.abort_reason: Optional[str] = None
 
         self.response_cache = ResponseCache(
             max_size_mb=memory_cfg.get("max_response_cache_mb", 500)
@@ -157,6 +187,9 @@ class ExecutorAgent(BaseAgent):
             AgentError: If the operation's circuit breaker is open, or if
                 every retry attempt fails with a network-level error.
         """
+        if self.abort_reason is not None:
+            raise AgentError(f"Executor aborted: {self.abort_reason}")
+
         if self._is_circuit_open(request.op_id):
             raise AgentError(
                 f"Circuit breaker open for {request.op_id} "
@@ -165,6 +198,7 @@ class ExecutorAgent(BaseAgent):
 
         headers = dict(request.headers)
         headers.update(_apply_auth(request))
+        
         if self._inject_trace_headers:
             headers["X-Fuzzer-Trace-Id"] = str(uuid.uuid4())
             headers["X-Fuzzer-Op-Id"] = request.op_id
@@ -172,6 +206,11 @@ class ExecutorAgent(BaseAgent):
         last_exc: Optional[Exception] = None
         refresh_attempted = False
         for attempt in range(1, self._retry_max_attempts + 1):
+            if self._min_interval > 0:
+                wait = self._last_request_ts + self._min_interval - time.monotonic()
+                if wait > 0:
+                    await anyio.sleep(wait)
+            self._last_request_ts = time.monotonic()
             start = time.monotonic()
             try:
                 http_response = await self._client.request(
@@ -190,8 +229,6 @@ class ExecutorAgent(BaseAgent):
                     error=str(exc),
                 )
                 if attempt < self._retry_max_attempts:
-                    import anyio
-
                     await anyio.sleep(self._retry_backoff_seconds * attempt)
                     continue
                 self._record_failure(request.op_id)
@@ -200,6 +237,22 @@ class ExecutorAgent(BaseAgent):
                 ) from exc
 
             latency_ms = (time.monotonic() - start) * 1000
+
+            if http_response.status_code == 429:
+                retry_after = _parse_retry_after(http_response.headers.get("retry-after"))
+                if retry_after is not None and retry_after > self._max_retry_after:
+                    # Waiting this out would stall the run (Spotify can ask
+                    # for hours); stop cleanly instead of hammering the API.
+                    self.abort_reason = (
+                        f"rate limited: Retry-After {retry_after:.0f}s exceeds "
+                        f"max_retry_after_seconds={self._max_retry_after:.0f}"
+                    )
+                    self.logger.warning("rate_limit_abort", op_id=request.op_id, retry_after=retry_after)
+                elif attempt < self._retry_max_attempts:
+                    delay = retry_after if retry_after is not None else self._retry_backoff_seconds * attempt
+                    self.logger.info("rate_limited_waiting", op_id=request.op_id, delay=delay)
+                    await anyio.sleep(delay)
+                    continue
 
             if (
                 http_response.status_code == 401
@@ -215,8 +268,21 @@ class ExecutorAgent(BaseAgent):
 
             response = self._build_response(request, http_response, latency_ms)
 
-            if 200 <= http_response.status_code < 500:
+            status = http_response.status_code
+            if status == 429:
+                pass  # neither a success nor a fault of this operation
+            elif status == 401:
+                # Still unauthorized even after a refresh attempt.
+                self._record_failure(request.op_id)
+                self._consecutive_auth_failures += 1
+                if self._consecutive_auth_failures >= self._auth_failure_threshold:
+                    self.abort_reason = (
+                        f"authentication keeps failing "
+                        f"({self._consecutive_auth_failures} consecutive 401 responses)"
+                    )
+            elif 200 <= status < 500:
                 self._record_success(request.op_id)
+                self._consecutive_auth_failures = 0
             else:
                 self._record_failure(request.op_id)
 

@@ -1,0 +1,129 @@
+runtime:
+  log_level: INFO
+  max_concurrent_requests: 10
+  default_timeout_seconds: 30
+  data_dir: ./data
+
+dependency_discovery:
+  static_only: false
+  max_probing_requests: 120
+  max_discovery_layers: 3
+  info_gain_threshold: 0.05
+  prefer_get_over_post: true
+  batch_via_list_endpoints: true
+  respect_rate_limits: true
+  response_mining_depth: 5
+  confidence_thresholds:
+    static_schema: 0.90
+    semantic: 0.75
+    llm_inferred: 0.70
+    path_hierarchy: 0.85
+    example_mined: 0.95
+    runtime_confirmed: 1.00
+
+agents:
+  spec_parser:
+    enabled: true
+    supported_formats: [openapi_3, openapi_31, swagger_2]
+  semantic:
+    enabled: true
+    embedding_model: ${EMBEDDING_MODEL}
+    similarity_threshold: 0.85
+    batch_size: 32
+    use_llm_verification: false
+  dependency:
+    enabled: true
+    strategies: [static_schema, semantic, path_hierarchy, example_mining]
+  auth:
+    enabled: true
+    supported_schemes:
+      - api_key
+      - basic
+      - bearer
+      - jwt
+      - oauth2_authorization_code
+      - oauth2_client_credentials
+      - oauth2_pkce
+    token_refresh_margin_seconds: 60
+    max_auth_retries: 3
+  payload_gen:
+    enabled: true
+    strategies: [grammar, mutation, boundary, adversarial]
+    strategy_weights:
+      grammar: 0.5
+      llm_guided: 0.0
+      mutation: 0.3
+      boundary: 0.1
+      adversarial: 0.1
+    llm_temperature: 0.7
+    mutations_per_field: 5
+  executor:
+    enabled: true
+    retry_max_attempts: 3
+    retry_backoff_seconds: 1
+    circuit_breaker_threshold: 5
+    inject_trace_headers: true
+  oracle:
+    enabled: true
+    detectors:
+      - schema_violation
+      - state_inconsistency
+      - idempotency
+      - auth_bypass
+      - info_disclosure
+      - sensitive_field_exposure
+      - unexpected_input_acceptance
+      - verbose_error
+      - rate_limiting
+    replay_verification:
+      enabled: true
+      methods: [GET, HEAD]
+      attempts: 2
+      min_severity: medium
+  recon:
+    enabled: true
+  graph_reasoner:
+    enabled: true
+    strategy: information_gain
+    epsilon: 0.1
+    use_gnn: false
+    gnn_update_frequency: 10
+
+knowledge:
+  neo4j:
+    uri: ${NEO4J_URI}
+    user: ${NEO4J_USER}
+    password: ${NEO4J_PASSWORD}
+    database: ""
+  qdrant:
+    url: ${QDRANT_URL}
+    api_key: ${QDRANT_API_KEY}
+    collection_name: fuzzer_embeddings
+    vector_size: 384
+    distance: Cosine
+  memory:
+    max_response_cache_mb: 500
+    max_session_cache_entries: 1000
+
+llm:
+  api_key: ${GROQ_API_KEY}
+  models:
+    main: ${GROQ_MODEL_MAIN}
+    light: ${GROQ_MODEL_LIGHT}
+  request_timeout_seconds: 60
+  max_retries: 2
+
+gnn:
+  architecture: graphsage
+  hidden_dim: 128
+  num_layers: 2
+  learning_rate: 0.001
+  reward_weights:
+    new_edges: 1.0
+    new_bugs: 5.0
+    coverage_gain: 0.5
+
+reporting:
+  output_dir: ./data/runs
+  formats: [json, html, sarif]
+  include_evidence: true
